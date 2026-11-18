@@ -22,7 +22,7 @@
             "horizontal_alignment_desktop": "flex-start",
             "vertical_alignment_desktop": "flex-end",
             "text_alignment_desktop": "left",
-            "height_desktop": 100,
+            "height_desktop": 70,
             "max_height_desktop": 1800
           },
           "blocks": {
