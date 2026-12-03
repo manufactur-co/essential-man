@@ -59,6 +59,7 @@
             "offcanvas_menu_image_text_link_q6qjah": {
               "type": "_offcanvas-menu__image-text-link",
               "name": "Image Text Link",
+              "disabled": true,
               "settings": {
                 "url": "shopify://products/the-essential-system",
                 "image": "shopify://shop_images/Generated_with_Kive.ai_-_kive-image_16_4_1.webp",
@@ -155,6 +156,7 @@
             "offcanvas_menu_image_text_link_M3gRYd": {
               "type": "_offcanvas-menu__image-text-link",
               "name": "Image Text Link",
+              "disabled": true,
               "settings": {
                 "url": "shopify://products/matte-clay",
                 "image": "shopify://shop_images/Generated_with_Kive.ai_-_kive-image_2.jpg",

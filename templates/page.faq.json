@@ -599,6 +599,7 @@
           "blocks": {
             "mfr_product_grid_product_7dLtyW": {
               "type": "_mfr-product__grid__product",
+              "disabled": true,
               "settings": {
                 "product": "the-essential-system",
                 "image": "{{ closest.product.metafields.mfr_fields.product_card_image.value }}",
@@ -695,6 +696,7 @@
             },
             "mfr_product_grid_product_8UbRtt": {
               "type": "_mfr-product__grid__product",
+              "disabled": true,
               "settings": {
                 "product": "matte-clay",
                 "image": "{{ closest.product.metafields.mfr_fields.product_card_image.value }}",

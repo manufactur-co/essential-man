@@ -970,6 +970,7 @@
       "block_order": [
         "mfr_core_featured_product_featured_product_84VyM9"
       ],
+      "disabled": true,
       "settings": {
         "container_width": "full",
         "max_width": 0,
@@ -1080,6 +1081,7 @@
             },
             "mfr_product_grid_product_9AFdqY": {
               "type": "_mfr-product__grid__product",
+              "disabled": true,
               "settings": {
                 "product": "matte-clay",
                 "image": "{{ closest.product.metafields.mfr_fields.product_card_image.value }}",

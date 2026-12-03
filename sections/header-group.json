@@ -55,6 +55,7 @@
             "header_mega_menu_product_card_Rr8zYW": {
               "type": "_header__mega-menu__product-card",
               "name": "Product Card",
+              "disabled": true,
               "settings": {
                 "image": "shopify://shop_images/Generated_with_Kive.ai_-_kive-image_16_4_1.webp",
                 "title": "The Essential System",
@@ -79,6 +80,7 @@
             "header_mega_menu_product_card_UEWXJG": {
               "type": "_header__mega-menu__product-card",
               "name": "Product Card",
+              "disabled": true,
               "settings": {
                 "image": "shopify://shop_images/Generated_with_Kive.ai_-_kive-image_2.webp",
                 "title": "matte clay",
@@ -142,6 +144,7 @@
             "header_button_8D4rjk": {
               "type": "_header__button",
               "name": "Button",
+              "disabled": true,
               "settings": {
                 "url": "shopify://products/the-essential-system",
                 "label": "Try The Bundle",
@@ -287,6 +290,7 @@
             "header_button_fUw8YW": {
               "type": "_header__button",
               "name": "Button",
+              "disabled": true,
               "settings": {
                 "url": "shopify://products/the-essential-system",
                 "label": "Try The Bundle",

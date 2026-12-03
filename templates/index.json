@@ -271,8 +271,8 @@
                         "btn1_HeroEm": {
                           "type": "_section-content__button",
                           "settings": {
-                            "button_label": "Shop the system",
-                            "button_link": "shopify://products/the-essential-system",
+                            "button_label": "Shop texture powder",
+                            "button_link": "shopify://products/texture-powder",
                             "color_theme": "primary",
                             "btn_max_width_mobile": 0,
                             "btn_unit_mobile": "px",
@@ -1158,6 +1158,7 @@
       "block_order": [
         "featured_product_Yq3nZx"
       ],
+      "disabled": true,
       "settings": {
         "container_width": "full",
         "max_width": 0,
@@ -1899,6 +1900,7 @@
             },
             "product_2_Pk9mRt": {
               "type": "_mfr-product__grid__product",
+              "disabled": true,
               "settings": {
                 "product": "matte-clay",
                 "image": "shopify://shop_images/Product_Image_-5.webp",
