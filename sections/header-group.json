@@ -203,6 +203,7 @@
             "header_mega_menu_product_card_Ap3hYB": {
               "type": "_header__mega-menu__product-card",
               "name": "Product Card",
+              "disabled": true,
               "settings": {
                 "image": "shopify://shop_images/Generated_with_Kive.ai_-_kive-image_16_4_1.webp",
                 "title": "The Essential System",
@@ -227,6 +228,7 @@
             "header_mega_menu_product_card_kGbM4p": {
               "type": "_header__mega-menu__product-card",
               "name": "Product Card",
+              "disabled": true,
               "settings": {
                 "image": "shopify://shop_images/Generated_with_Kive.ai_-_kive-image_2.webp",
                 "title": "matte clay",

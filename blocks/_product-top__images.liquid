@@ -26,15 +26,35 @@
         {%- assign item_index_mod = forloop.index | modulo: 3 -%}
         {%- if item_index_mod == 1 -%}
           {%- assign item_ar = block.settings.desktop_full_aspect_ratio | default: '931/777' -%}
+          {%- comment -%} 65% block width minus the 16.6% side padding on 3n+1 items (mfr-product__top.scss) {%- endcomment -%}
+          {%- assign item_sizes = "(min-width: 1024px) 44vw, 100vw" -%}
         {%- else -%}
           {%- assign item_ar = block.settings.desktop_half_aspect_ratio | default: '466/574' -%}
+          {%- assign item_sizes = "(min-width: 1024px) 33vw, 50vw" -%}
         {%- endif -%}
         <div class="product-top__images-item relative w-full [&:nth-child(3n+2)]:w-1/2 [&:nth-child(3n)]:w-1/2 overflow-hidden" style="aspect-ratio: {{ item_ar }}">
           {%- if media.media_type == 'image' -%}
-            {%- render "component__lazyload-image",
-              image: media.preview_image,
-              width: 1200,
-              class: img_class -%}
+            {%- if forloop.first -%}
+              {%- comment -%}
+                LCP image: loaded eagerly with high priority. The blank <source> stops
+                mobile (where this grid is hidden) from downloading it.
+              {%- endcomment -%}
+              <picture class="product-top__images-picture block w-full h-full">
+                <source media="(max-width: 1023px)" srcset="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7">
+                {%- render "component__lazyload-image",
+                  image: media.preview_image,
+                  width: 1200,
+                  sizes: item_sizes,
+                  eager: true,
+                  class: img_class -%}
+              </picture>
+            {%- else -%}
+              {%- render "component__lazyload-image",
+                image: media.preview_image,
+                width: 1200,
+                sizes: item_sizes,
+                class: img_class -%}
+            {%- endif -%}
           {%- elsif media.media_type == 'video' or media.media_type == 'external_video' -%}
             <div class="w-full h-full">
               {{- media | media_tag: class: "w-full h-full object-cover", autoplay: false -}}
@@ -43,6 +63,7 @@
             {%- render "component__lazyload-image",
               image: media.preview_image,
               width: 1200,
+              sizes: item_sizes,
               class: "w-full h-full block object-cover" -%}
           {%- endif -%}
           {%- if forloop.first -%}

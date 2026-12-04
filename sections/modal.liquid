@@ -1,4 +1,4 @@
-{% render 'style-tags__section', asset_file_name: "mfr-core__modal.css" %}
+{% render 'style-tags__section', asset_file_name: "mfr-core__modal.css", lazyload: true %}
 {% assign modal_id = section.settings.modal_id %}
 {% assign image = section.settings.image %}
 {% assign images = section.blocks | where: "type", "image" %}

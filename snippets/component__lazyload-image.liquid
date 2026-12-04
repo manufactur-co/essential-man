@@ -5,6 +5,11 @@
     - width
     - alt
     - class
+    - sizes          – sizes attribute. Pass it whenever the image is narrower than the viewport,
+                       otherwise the browser assumes 100vw and downloads a larger file than needed.
+    - eager          – true renders a normal (non-lozad) <img> with a real src/srcset and loading="eager".
+                       Use only for above-the-fold / LCP images. Default: false.
+    - fetchpriority  – fetchpriority value when eager is true. Default: "high".
 {%- endcomment -%}
 {% assign alt = alt | default: image.alt %}
 {% assign widths = widths | default: "144,192,240,300,360,420,480,600,720,900,1080,1260,1440,1800,2160,2520,2880,3240,3600,3960,4320,4680,5040,5120" %}
@@ -14,7 +19,9 @@
 {% assign image_height = image.height | times: 1.00 %}
 {% assign aspect_ratio = image_width | divided_by: image_height %}
 {% assign height = width | divided_by: aspect_ratio | round: 2 %}
-{%- assign class = class | append: " lozad" -%}
+{%- unless eager -%}
+  {%- assign class = class | append: " lozad" -%}
+{%- endunless -%}
 {% assign lowres_url = image | image_url: width: 15 %}
 {% assign loop_widths = widths | split: "," %}
 {% for width_inner in loop_widths %}
@@ -34,23 +41,40 @@
 {% endif %}
 
 {% if image != blank %}
-  {{ image 
-    | image_url: width: width 
-    | image_tag: class: class, 
-      width: width, 
-      height: height, 
-      alt: alt,
-      loading: "lazy",
-      data-index: index,
-      sizes: sizes,
-      data-low-res-src: lowres_url,
-      style: styles,
-      srcset: srcset,
-      x-effect: "if( window.loadLozadImages) window.loadLozadImages();"
-    | replace: "srcset", "data-srcset"
-    | replace: "src=", "data-src="
-    | replace: "data-low-res-data-src", "src"
-    }}
+  {% if eager %}
+    {%- assign fetchpriority = fetchpriority | default: "high" -%}
+    {{ image
+      | image_url: width: width
+      | image_tag: class: class,
+        width: width,
+        height: height,
+        alt: alt,
+        loading: "eager",
+        fetchpriority: fetchpriority,
+        data-index: index,
+        sizes: sizes,
+        style: styles,
+        srcset: srcset
+      }}
+  {% else %}
+    {{ image
+      | image_url: width: width
+      | image_tag: class: class,
+        width: width,
+        height: height,
+        alt: alt,
+        loading: "lazy",
+        data-index: index,
+        sizes: sizes,
+        data-low-res-src: lowres_url,
+        style: styles,
+        srcset: srcset,
+        x-effect: "if( window.loadLozadImages) window.loadLozadImages();"
+      | replace: "srcset", "data-srcset"
+      | replace: "src=", "data-src="
+      | replace: "data-low-res-data-src", "src"
+      }}
+  {% endif %}
 {% else %}
   {% render 'component__placeholder-image',
       size: placeholder_size %}

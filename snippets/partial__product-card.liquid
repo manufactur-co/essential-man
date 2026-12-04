@@ -2,6 +2,7 @@
   assign media = override_image | default: product.featured_image
   assign default_alt = product.title | append: " Featured Image"
   assign image_alt = media.alt | default: default_alt
+  assign image_sizes = image_sizes | default: "(min-width: 1024px) 33vw, 100vw"
 
   assign compare_at_price = product.compare_at_price
   assign current_price = product.price
@@ -21,7 +22,11 @@
     <div class="product-card__image-wrap grow relative w-full flex overflow-hidden">
       {%- render 'component__lazyload-image',
         image: media,
+        width: 900,
         widths: "480,600,720,900",
+        sizes: image_sizes,
+        eager: eager,
+        fetchpriority: fetchpriority,
         alt: image_alt,
         class: "absolute top-0 left-0 w-full h-full block object-contain" -%}
     </div>

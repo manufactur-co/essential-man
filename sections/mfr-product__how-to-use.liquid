@@ -4,7 +4,8 @@ assign section settings to variables
 --------------------------------------
 {%- endcomment -%}
 
-{% render 'style-tags__section', asset_file_name: "mfr-product__how-to-use.css" %}
+{%- comment -%} Re-enable once styles/sections/mfr-product__how-to-use.scss has rules and is compiled — assets/mfr-product__how-to-use.css doesn't exist, so this was a 404 on the critical path. {%- endcomment -%}
+{%- comment -%} {% render 'style-tags__section', asset_file_name: "mfr-product__how-to-use.css" %} {%- endcomment -%}
 {%- assign container_width = section.settings.container_width -%}
 {%- assign max_width = section.settings.max_width -%}
 {%- assign grid_gutter = section.settings.grid_gutter -%}

@@ -41,13 +41,23 @@
               {% assign image_height = media.height | times: 1.00 %}
               {% assign aspect_ratio = image_width | divided_by: image_height %}
               {% assign height = 900 | divided_by: aspect_ratio | round: 2 %}
-              {{ media
-                | image_url: width: 900
-                | image_tag: width: 900,
-                  height: height,
-                  widths: "420,480,600,720,900",
-                  class: media_img_class,
-                  alt: alt }}
+              {%- comment -%}
+                LCP image on mobile. The blank <source> stops desktop (where this
+                carousel is hidden) from downloading it.
+              {%- endcomment -%}
+              <picture class="product-top__media-picture block w-full">
+                <source media="(min-width: 1024px)" srcset="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7">
+                {{ media
+                  | image_url: width: 900
+                  | image_tag: width: 900,
+                    height: height,
+                    widths: "420,480,600,720,900",
+                    sizes: "100vw",
+                    loading: "eager",
+                    fetchpriority: "high",
+                    class: media_img_class,
+                    alt: alt }}
+              </picture>
             {% else %}
               {% render 'component__lazyload-image',
                 image: media,

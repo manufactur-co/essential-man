@@ -13,9 +13,8 @@
   
       {% render 'meta-tags' %}
 
-      {% if page_description %}
-        <meta name="description" content="{{ page_description | escape }}">
-      {% endif %}
+      {%- assign meta_description = page_description | default: shop.description | default: page_title -%}
+      <meta name="description" content="{{ meta_description | escape }}">
 
       <title>{{ page_title }}</title>
 

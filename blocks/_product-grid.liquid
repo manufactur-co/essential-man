@@ -108,11 +108,23 @@
             {%- if block.settings.use_metafield_description and block.settings.metafield_namespace != blank and block.settings.metafield_key != blank -%}
               {%- assign card_description = product.metafields[block.settings.metafield_namespace][block.settings.metafield_key].value -%}
             {%- endif -%}
+            {%- comment -%} First row on page 1 is above the fold: load eagerly, first card gets high priority (LCP) {%- endcomment -%}
+            {%- assign card_eager = false -%}
+            {%- assign card_fetchpriority = nil -%}
+            {%- if paginate.current_page == 1 and forloop.index <= 3 -%}
+              {%- assign card_eager = true -%}
+              {%- assign card_fetchpriority = "auto" -%}
+              {%- if forloop.first -%}
+                {%- assign card_fetchpriority = "high" -%}
+              {%- endif -%}
+            {%- endif -%}
             <div class="product-grid__item w-full shrink-0 large:w-[33.333%] large:max-w-[33.333%]"
               data-inview>
               {% render 'partial__product-card',
                 product: product,
-                override_description: card_description %}
+                override_description: card_description,
+                eager: card_eager,
+                fetchpriority: card_fetchpriority %}
             </div>
             {%- assign item_index = forloop.index -%}
             {% for collection_image in collection_images %}
