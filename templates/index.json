@@ -1762,6 +1762,7 @@
         },
         "products": {
           "type": "_mfr-product__grid__products",
+          "disabled": true,
           "static": true,
           "settings": {
             "enable_width_settings": false,
