@@ -2490,6 +2490,7 @@
           "blocks": {}
         }
       },
+      "disabled": true,
       "settings": {
         "container_width": "full",
         "max_width": 0,
