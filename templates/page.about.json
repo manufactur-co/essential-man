@@ -1141,6 +1141,7 @@
           "blocks": {}
         }
       },
+      "disabled": true,
       "settings": {
         "grid_gutter": "",
         "color_scheme": "scheme-1",
