@@ -172,8 +172,6 @@
             "review_stars_def456": {
               "type": "_product-top__review-stars",
               "settings": {
-                "rating": 5,
-                "label": "4.9 (524)",
                 "enable_width_settings": false,
                 "width_mobile": false,
                 "width_mobile_value": 0,

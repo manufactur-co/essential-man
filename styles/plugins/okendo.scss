@@ -1,12 +1,60 @@
-.mfr-product__top {
+// Product Top "Review Stars" block (_product-top__review-stars) — layout: stars, "4.9 (524)"
+.product-top__review-stars-wrapper:has(.oke-sr--hidden) {
+  display: none;
+}
+
+.product-top__review-stars {
   [data-oke-container] {
+    --oke-stars-foregroundColor: var(--section-icons);
+    --oke-stars-backgroundColor: transparent;
+    --oke-stars-borderWidth: 0;
+
+    // Typography lives on the inner wrapper: Okendo's `.okeReviews[data-oke-container]` base rule
+    // matches the container with equal specificity and loads after theme.css.
+    .oke-is-clickable {
+      display: flex;
+      align-items: center;
+      gap: rem-calc(8);
+      color: inherit;
+      font-family: var(--font-body);
+      font-size: rem-calc(14);
+      font-weight: 700;
+      line-height: 1;
+      text-transform: uppercase;
+    }
+
+    .oke-sr-stars {
+      order: -1;
+      margin-right: 0;
+    }
+
     .oke-stars-background,
     .oke-stars-foreground {
-      --oke-stars-foregroundColor: #FFB925;
-      height: rem-calc( 16px );
-
       svg {
         display: block;
+        width: auto;
+        height: rem-calc(14);
+      }
+    }
+
+    .oke-sr-rating,
+    .oke-sr-count {
+      display: block;
+      color: inherit;
+      font: inherit;
+    }
+
+    .oke-sr-label-text {
+      display: none;
+    }
+
+    .oke-sr-count:not(.oke-sr-count--brackets) {
+      &::before {
+        content: "(";
+      }
+
+      &::after {
+        content: ")";
       }
     }
   }
