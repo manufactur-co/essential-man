@@ -1,0 +1,516 @@
+{%- assign featured_product = section.settings.product -%}
+
+{%- if block.settings.aspect_ratio_mobile == "custom" -%}
+  {%- assign ar_mobile = block.settings.aspect_ratio_mobile_custom | default: "1/1" -%}
+{%- else -%}
+  {%- assign ar_mobile = block.settings.aspect_ratio_mobile -%}
+{%- endif -%}
+
+{%- if block.settings.aspect_ratio_desktop == "custom" -%}
+  {%- assign ar_desktop = block.settings.aspect_ratio_desktop_custom | default: "931/777" -%}
+{%- else -%}
+  {%- assign ar_desktop = block.settings.aspect_ratio_desktop -%}
+{%- endif -%}
+
+{%- render "settings__block-layout-controls" -%}
+
+<div
+  class="featured-product-top__images w-full h-full border-b large:border-b-0 large:border-r border-current"
+  style="--ar-mobile: {{ ar_mobile }}; --ar-desktop: {{ ar_desktop }};{% if block.settings.bg_color != blank %} background: {{ block.settings.bg_color }};{% endif %}">
+  <div class="featured-product-top__images__inner relative w-full overflow-hidden">
+
+    {%- capture slides -%}
+      {%- for media in featured_product.media -%}
+        {%- assign img_ext = media.preview_image.src | split: '.' | last | split: '?' | first | downcase -%}
+        {%- assign default_alt = "maybe an image about the product: " | append: featured_product.title -%}
+        {%- assign media_alt = media.alt | default: default_alt -%}
+
+        <div class="featured-product-top__images-item mfr-carousel__item {{ media.media_type }} relative w-full shrink-0 overflow-hidden aspect-[var(--ar-mobile)] large:aspect-[var(--ar-desktop)]">
+          {%- case media.media_type -%}
+            {%- when "image" -%}
+              <div class="featured-product-top__images-image-wrap w-full h-full{% if img_ext == 'png' %} pt-[15.25%] px-[16.6%] pb-[14.3%]{% endif %}">
+                {%- if img_ext == "png" -%}
+                  {%- assign media_img_class = "w-full h-full block object-contain" -%}
+                {%- else -%}
+                  {%- assign media_img_class = "w-full h-full block object-cover" -%}
+                {%- endif -%}
+                {%- render "component__lazyload-image",
+                  image: media,
+                  width: 1400,
+                  widths: "420,600,720,900,1080,1260,1400",
+                  sizes: "(min-width: 1024px) 65vw, 100vw",
+                  alt: media_alt,
+                  class: media_img_class -%}
+              </div>
+
+            {%- when "video" -%}
+              <div class="featured-product-top__images-video w-full h-full [&_video]:w-full [&_video]:h-full [&_video]:object-cover">
+                {%- assign video_ref = "featured-product-top-video-" | append: media.id -%}
+                {%- render "component__video",
+                  video: media,
+                  poster_size: 900,
+                  autoplay: false,
+                  loop: true,
+                  controls: true,
+                  playsinline: true,
+                  muted: false,
+                  video_ref: video_ref -%}
+              </div>
+
+            {%- when "external_video" -%}
+              <div class="featured-product-top__images-video w-full h-full [&_iframe]:w-full [&_iframe]:h-full">
+                {%- if media.host == "youtube" -%}
+                  {{ media | external_video_url: color: "white" | external_video_tag }}
+                {%- elsif media.host == "vimeo" -%}
+                  {{ media | external_video_url: loop: "1", muted: "1" | external_video_tag }}
+                {%- endif -%}
+              </div>
+
+            {%- else -%}
+              <div class="featured-product-top__images-image-wrap w-full h-full">
+                {%- render "component__lazyload-image",
+                  image: media.preview_image,
+                  width: 1400,
+                  widths: "420,600,720,900,1080,1260,1400",
+                  sizes: "(min-width: 1024px) 65vw, 100vw",
+                  alt: media_alt,
+                  class: "w-full h-full block object-cover" -%}
+              </div>
+          {%- endcase -%}
+        </div>
+      {%- else -%}
+        <div class="featured-product-top__images-item mfr-carousel__item relative w-full shrink-0 overflow-hidden aspect-[var(--ar-mobile)] large:aspect-[var(--ar-desktop)]">
+          <div class="featured-product-top__images-placeholder w-full h-full [&_img]:w-full [&_img]:h-full [&_img]:object-cover">
+            {%- render "component__placeholder-image", size: "square" -%}
+          </div>
+        </div>
+      {%- endfor -%}
+    {%- endcapture -%}
+
+    {%- render "mfr-component__carousel",
+      settings: '{
+        contain: false,
+        wrapAround: true,
+        pageDots: true,
+        prevNextButtons: true
+      }',
+      class: "featured-product-top__carousel carousel__slides",
+      content: slides -%}
+
+  </div>
+</div>
+
+{% schema %}
+{
+  "name": "Images",
+  "class": "featured-product-top__images-wrapper w-full",
+  "settings": [
+    {
+      "type": "paragraph",
+      "content": "Shows every image and video of the section's product as a carousel."
+    },
+    {
+      "type": "header",
+      "content": "Background"
+    },
+    {
+      "type": "color_background",
+      "id": "bg_color",
+      "label": "Background Color"
+    },
+    {
+      "type": "header",
+      "content": "Aspect Ratio Settings"
+    },
+    {
+      "type": "select",
+      "id": "aspect_ratio_mobile",
+      "label": "Aspect Ratio - Mobile",
+      "options": [
+        { "value": "9/16", "label": "9:16 (Portrait)" },
+        { "value": "3/4", "label": "3:4" },
+        { "value": "2/3", "label": "2:3" },
+        { "value": "1/1", "label": "1:1 (Square)" },
+        { "value": "4/3", "label": "4:3" },
+        { "value": "16/9", "label": "16:9 (Landscape)" },
+        { "value": "custom", "label": "Custom" }
+      ],
+      "default": "1/1"
+    },
+    {
+      "type": "text",
+      "id": "aspect_ratio_mobile_custom",
+      "label": "Custom Aspect Ratio - Mobile",
+      "info": "Format: width/height e.g. 378/520",
+      "visible_if": "{{ block.settings.aspect_ratio_mobile == 'custom' }}"
+    },
+    {
+      "type": "select",
+      "id": "aspect_ratio_desktop",
+      "label": "Aspect Ratio - Desktop",
+      "options": [
+        { "value": "9/16", "label": "9:16 (Portrait)" },
+        { "value": "1/1", "label": "1:1 (Square)" },
+        { "value": "4/3", "label": "4:3" },
+        { "value": "3/2", "label": "3:2" },
+        { "value": "16/9", "label": "16:9 (Landscape)" },
+        { "value": "21/9", "label": "21:9 (Ultrawide)" },
+        { "value": "custom", "label": "Custom" }
+      ],
+      "default": "custom"
+    },
+    {
+      "type": "text",
+      "id": "aspect_ratio_desktop_custom",
+      "label": "Custom Aspect Ratio - Desktop",
+      "info": "Format: width/height e.g. 1320/691",
+      "default": "931/777",
+      "visible_if": "{{ block.settings.aspect_ratio_desktop == 'custom' }}"
+    },
+    {
+      "type": "header",
+      "content": "Block Layout Controls"
+    },
+    {
+      "type": "paragraph",
+      "content": "Width Settings"
+    },
+    {
+      "type": "checkbox",
+      "id": "enable_width_settings",
+      "label": "Enable Width Settings",
+      "default": false
+    },
+    {
+      "type": "checkbox",
+      "id": "width_mobile",
+      "label": "Width - Mobile",
+      "default": false,
+      "visible_if": "{{ block.settings.enable_width_settings }}"
+    },
+    {
+      "type": "number",
+      "id": "width_mobile_value",
+      "label": "Width Value - Mobile",
+      "default": 0,
+      "visible_if": "{{ block.settings.width_mobile and block.settings.width_mobile_unit != 'custom' }}"
+    },
+    {
+      "type": "text",
+      "id": "width_mobile_custom",
+      "label": "Width Custom - Mobile",
+      "info": "Use this for custom values or calculations like calc(100% / 3).",
+      "visible_if": "{{ block.settings.width_mobile and block.settings.width_mobile_unit == 'custom' }}"
+    },
+    {
+      "type": "select",
+      "id": "width_mobile_unit",
+      "label": "Width Unit - Mobile",
+      "options": [
+        { "value": "px", "label": "Pixels (px)" },
+        { "value": "%", "label": "Percent (%)" },
+        { "value": "vw", "label": "Viewport Width (vw)" },
+        { "value": "custom", "label": "Custom" }
+      ],
+      "default": "px",
+      "visible_if": "{{ block.settings.width_mobile }}"
+    },
+    {
+      "type": "checkbox",
+      "id": "width_desktop",
+      "label": "Width - Desktop",
+      "default": false,
+      "visible_if": "{{ block.settings.enable_width_settings }}"
+    },
+    {
+      "type": "number",
+      "id": "width_desktop_value",
+      "label": "Width Value - Desktop",
+      "default": 0,
+      "visible_if": "{{ block.settings.width_desktop and block.settings.width_desktop_unit != 'custom' }}"
+    },
+    {
+      "type": "text",
+      "id": "width_desktop_custom",
+      "label": "Width Custom - Desktop",
+      "info": "Use this for custom values or calculations like calc(100% / 3).",
+      "visible_if": "{{ block.settings.width_desktop and block.settings.width_desktop_unit == 'custom' }}"
+    },
+    {
+      "type": "select",
+      "id": "width_desktop_unit",
+      "label": "Width Unit - Desktop",
+      "options": [
+        { "value": "px", "label": "Pixels (px)" },
+        { "value": "%", "label": "Percent (%)" },
+        { "value": "vw", "label": "Viewport Width (vw)" },
+        { "value": "custom", "label": "Custom" }
+      ],
+      "default": "px",
+      "visible_if": "{{ block.settings.width_desktop }}"
+    },
+    {
+      "type": "checkbox",
+      "id": "max_width_mobile",
+      "label": "Max Width - Mobile",
+      "default": false,
+      "visible_if": "{{ block.settings.enable_width_settings }}"
+    },
+    {
+      "type": "number",
+      "id": "max_width_mobile_value",
+      "label": "Max Width Value - Mobile",
+      "default": 0,
+      "visible_if": "{{ block.settings.max_width_mobile and block.settings.max_width_mobile_unit != 'custom' }}"
+    },
+    {
+      "type": "text",
+      "id": "max_width_mobile_custom",
+      "label": "Max Width Custom - Mobile",
+      "info": "Use this for custom values or calculations like calc(100% / 3).",
+      "visible_if": "{{ block.settings.max_width_mobile and block.settings.max_width_mobile_unit == 'custom' }}"
+    },
+    {
+      "type": "select",
+      "id": "max_width_mobile_unit",
+      "label": "Max Width Unit - Mobile",
+      "options": [
+        { "value": "px", "label": "Pixels (px)" },
+        { "value": "%", "label": "Percent (%)" },
+        { "value": "vw", "label": "Viewport Width (vw)" },
+        { "value": "custom", "label": "Custom" }
+      ],
+      "default": "px",
+      "visible_if": "{{ block.settings.max_width_mobile }}"
+    },
+    {
+      "type": "checkbox",
+      "id": "max_width_desktop",
+      "label": "Max Width - Desktop",
+      "default": false,
+      "visible_if": "{{ block.settings.enable_width_settings }}"
+    },
+    {
+      "type": "number",
+      "id": "max_width_desktop_value",
+      "label": "Max Width Value - Desktop",
+      "default": 0,
+      "visible_if": "{{ block.settings.max_width_desktop and block.settings.max_width_desktop_unit != 'custom' }}"
+    },
+    {
+      "type": "text",
+      "id": "max_width_desktop_custom",
+      "label": "Max Width Custom - Desktop",
+      "info": "Use this for custom values or calculations like calc(100% / 3).",
+      "visible_if": "{{ block.settings.max_width_desktop and block.settings.max_width_desktop_unit == 'custom' }}"
+    },
+    {
+      "type": "select",
+      "id": "max_width_desktop_unit",
+      "label": "Max Width Unit - Desktop",
+      "options": [
+        { "value": "px", "label": "Pixels (px)" },
+        { "value": "%", "label": "Percent (%)" },
+        { "value": "vw", "label": "Viewport Width (vw)" },
+        { "value": "custom", "label": "Custom" }
+      ],
+      "default": "px",
+      "visible_if": "{{ block.settings.max_width_desktop }}"
+    },
+    {
+      "type": "paragraph",
+      "content": "Padding Settings"
+    },
+    {
+      "type": "checkbox",
+      "id": "enable_padding_settings",
+      "label": "Enable Padding Settings",
+      "default": false
+    },
+    {
+      "type": "checkbox",
+      "id": "padding_x_mobile",
+      "label": "Padding X - Mobile",
+      "default": false,
+      "visible_if": "{{ block.settings.enable_padding_settings }}"
+    },
+    {
+      "type": "number",
+      "id": "padding_left_mobile",
+      "label": "Padding Left - Mobile",
+      "default": 0,
+      "visible_if": "{{ block.settings.padding_x_mobile }}"
+    },
+    {
+      "type": "number",
+      "id": "padding_right_mobile",
+      "label": "Padding Right - Mobile",
+      "default": 0,
+      "visible_if": "{{ block.settings.padding_x_mobile }}"
+    },
+    {
+      "type": "checkbox",
+      "id": "padding_y_mobile",
+      "label": "Padding Y - Mobile",
+      "default": false,
+      "visible_if": "{{ block.settings.enable_padding_settings }}"
+    },
+    {
+      "type": "number",
+      "id": "padding_top_mobile",
+      "label": "Padding Top - Mobile",
+      "default": 0,
+      "visible_if": "{{ block.settings.padding_y_mobile }}"
+    },
+    {
+      "type": "number",
+      "id": "padding_bottom_mobile",
+      "label": "Padding Bottom - Mobile",
+      "default": 0,
+      "visible_if": "{{ block.settings.padding_y_mobile }}"
+    },
+    {
+      "type": "checkbox",
+      "id": "padding_x_desktop",
+      "label": "Padding X - Desktop",
+      "default": false,
+      "visible_if": "{{ block.settings.enable_padding_settings }}"
+    },
+    {
+      "type": "number",
+      "id": "padding_left_desktop",
+      "label": "Padding Left - Desktop",
+      "default": 0,
+      "visible_if": "{{ block.settings.padding_x_desktop }}"
+    },
+    {
+      "type": "number",
+      "id": "padding_right_desktop",
+      "label": "Padding Right - Desktop",
+      "default": 0,
+      "visible_if": "{{ block.settings.padding_x_desktop }}"
+    },
+    {
+      "type": "checkbox",
+      "id": "padding_y_desktop",
+      "label": "Padding Y - Desktop",
+      "default": false,
+      "visible_if": "{{ block.settings.enable_padding_settings }}"
+    },
+    {
+      "type": "number",
+      "id": "padding_top_desktop",
+      "label": "Padding Top - Desktop",
+      "default": 0,
+      "visible_if": "{{ block.settings.padding_y_desktop }}"
+    },
+    {
+      "type": "number",
+      "id": "padding_bottom_desktop",
+      "label": "Padding Bottom - Desktop",
+      "default": 0,
+      "visible_if": "{{ block.settings.padding_y_desktop }}"
+    },
+    {
+      "type": "paragraph",
+      "content": "Margin Settings"
+    },
+    {
+      "type": "checkbox",
+      "id": "enable_margin_settings",
+      "label": "Enable Margin Settings",
+      "default": false
+    },
+    {
+      "type": "checkbox",
+      "id": "margin_x_mobile",
+      "label": "Margin X - Mobile",
+      "default": false,
+      "visible_if": "{{ block.settings.enable_margin_settings }}"
+    },
+    {
+      "type": "number",
+      "id": "margin_left_mobile",
+      "label": "Margin Left - Mobile",
+      "default": 0,
+      "visible_if": "{{ block.settings.margin_x_mobile }}"
+    },
+    {
+      "type": "number",
+      "id": "margin_right_mobile",
+      "label": "Margin Right - Mobile",
+      "default": 0,
+      "visible_if": "{{ block.settings.margin_x_mobile }}"
+    },
+    {
+      "type": "checkbox",
+      "id": "margin_y_mobile",
+      "label": "Margin Y - Mobile",
+      "default": false,
+      "visible_if": "{{ block.settings.enable_margin_settings }}"
+    },
+    {
+      "type": "number",
+      "id": "margin_top_mobile",
+      "label": "Margin Top - Mobile",
+      "default": 0,
+      "visible_if": "{{ block.settings.margin_y_mobile }}"
+    },
+    {
+      "type": "number",
+      "id": "margin_bottom_mobile",
+      "label": "Margin Bottom - Mobile",
+      "default": 0,
+      "visible_if": "{{ block.settings.margin_y_mobile }}"
+    },
+    {
+      "type": "checkbox",
+      "id": "margin_x_desktop",
+      "label": "Margin X - Desktop",
+      "default": false,
+      "visible_if": "{{ block.settings.enable_margin_settings }}"
+    },
+    {
+      "type": "number",
+      "id": "margin_left_desktop",
+      "label": "Margin Left - Desktop",
+      "default": 0,
+      "visible_if": "{{ block.settings.margin_x_desktop }}"
+    },
+    {
+      "type": "number",
+      "id": "margin_right_desktop",
+      "label": "Margin Right - Desktop",
+      "default": 0,
+      "visible_if": "{{ block.settings.margin_x_desktop }}"
+    },
+    {
+      "type": "checkbox",
+      "id": "margin_y_desktop",
+      "label": "Margin Y - Desktop",
+      "default": false,
+      "visible_if": "{{ block.settings.enable_margin_settings }}"
+    },
+    {
+      "type": "number",
+      "id": "margin_top_desktop",
+      "label": "Margin Top - Desktop",
+      "default": 0,
+      "visible_if": "{{ block.settings.margin_y_desktop }}"
+    },
+    {
+      "type": "number",
+      "id": "margin_bottom_desktop",
+      "label": "Margin Bottom - Desktop",
+      "default": 0,
+      "visible_if": "{{ block.settings.margin_y_desktop }}"
+    }
+  ],
+  "blocks": [],
+  "presets": [
+    {
+      "name": "Images"
+    }
+  ]
+}
+{% endschema %}

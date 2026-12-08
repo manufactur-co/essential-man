@@ -1,0 +1,598 @@
+{%- assign current_variant = product.selected_or_first_available_variant -%}
+{%- assign pack_quantity = block.settings.quantity | default: 1 | at_least: 1 -%}
+{%- assign pack_input_id = "product-top-pack-" | append: block.id -%}
+{%- assign pack_label = block.settings.label | default: "" -%}
+
+{%- assign discount_type = block.settings.discount_type | default: "" -%}
+{%- assign discount_value = block.settings.discount_value | default: 0 | at_least: 0 -%}
+{%- if discount_type == "" -%}
+  {%- assign discount_value = 0 -%}
+{%- endif -%}
+
+{%- comment -%}
+  Server-rendered prices for the current variant. Alpine
+  (MFRProductTop.getPackTotals) recalculates them on variant change with
+  the same maths. Display only: checkout charges the pack price only when a
+  matching Shopify discount is active.
+{%- endcomment -%}
+{%- assign pack_base_price = current_variant.price | default: 0 | times: pack_quantity -%}
+{%- case discount_type -%}
+  {%- when "percentage" -%}
+    {%- assign discount_percent = discount_value | at_most: 100 -%}
+    {%- assign pack_discount = pack_base_price
+      | times: discount_percent
+      | divided_by: 100.0
+      | round -%}
+  {%- when "fixed" -%}
+    {%- assign pack_discount = discount_value
+      | times: 100
+      | round -%}
+  {%- else -%}
+    {%- assign pack_discount = 0 -%}
+{%- endcase -%}
+{%- assign pack_price = pack_base_price | minus: pack_discount | at_least: 0 -%}
+
+{%- assign pack_compare_price = current_variant.compare_at_price | default: 0 | times: pack_quantity -%}
+{%- if pack_compare_price < pack_base_price -%}
+  {%- assign pack_compare_price = pack_base_price -%}
+{%- endif -%}
+{%- assign pack_savings = pack_compare_price | minus: pack_price -%}
+
+{%- assign savings_template = block.settings.savings_label | default: "Save [amount]" -%}
+{%- assign savings_amount = pack_savings | money_without_trailing_zeros -%}
+{%- assign savings_label = savings_template | replace: "[amount]", savings_amount -%}
+{%- assign show_savings = block.settings.show_savings -%}
+
+{%- capture pack_totals -%}getPackTotals({{ pack_quantity }}, {{ discount_type | json }}, {{ discount_value }}){%- endcapture -%}
+
+{%- capture badge_style -%}
+  {%- if block.settings.badge_color_background != blank and block.settings.badge_color_background != 'rgba(0,0,0,0)' -%}background-color: {{ block.settings.badge_color_background }};{%- endif -%}
+  {%- if block.settings.badge_color != blank and block.settings.badge_color != 'rgba(0,0,0,0)' -%}color: {{ block.settings.badge_color }};{%- endif -%}
+{%- endcapture -%}
+
+{%- render "settings__block-layout-controls" -%}
+
+{%- if current_variant != blank -%}
+  <div class="product-top__pack-option w-full h-full">
+    <div class="product-top__pack-option__inner relative flex flex-col items-start gap-[6px] w-full h-full px-[12px] pt-[20px] pb-[14px] large:px-[16px] rounded-[10px] border border-current/30 text-left transition-[border-color,box-shadow] duration-200 hover:border-current has-checked:border-current has-checked:shadow-[inset_0_0_0_1px_currentColor] has-focus-visible:outline-2 has-focus-visible:outline-offset-2 has-focus-visible:outline-current">
+
+      <input
+        class="product-top__pack-option__input peer sr-only"
+        type="radio"
+        id="{{ pack_input_id }}"
+        name="product-top-pack-{{ section.id }}"
+        value="{{ block.id }}"
+        data-pack-option
+        data-quantity="{{ pack_quantity }}"
+        data-discount-type="{{ discount_type }}"
+        data-discount-value="{{ discount_value }}"
+        {%- if block.settings.selected_by_default %} data-default{% endif %}
+        :checked='selectedPack === {{ block.id | json }}'
+        @change='selectPack($el)'>
+
+      <label
+        class="product-top__pack-option__hit-area absolute inset-0 z-[1] rounded-[10px] cursor-pointer"
+        for="{{ pack_input_id }}">
+        <span class="product-top__pack-option__sr-text sr-only">
+          {{ pack_label }},
+          <span x-text='formatPrice({{ pack_totals }}.price)'>{{ pack_price | money_without_trailing_zeros }}</span>
+          {%- if show_savings -%}
+            <span
+              data-savings-label="{{ savings_template | escape }}"
+              x-text='{{ pack_totals }}.savings > 0 ? ", " + $el.dataset.savingsLabel.replace("[amount]", formatPrice({{ pack_totals }}.savings)) : ""'>
+              {%- if pack_savings > 0 %}, {{ savings_label }}{% endif -%}
+            </span>
+          {%- endif -%}
+          {%- if block.settings.badge_text != blank %}, {{ block.settings.badge_text }}{% endif -%}
+        </span>
+      </label>
+
+      {%- if block.settings.badge_text != blank -%}
+        <div
+          class="product-top__pack-option__badge absolute top-0 left-[12px] large:left-[16px] z-[2] -translate-y-1/2 whitespace-nowrap pointer-events-none rounded-[4px] px-[6px] py-[4px] bg-[var(--carbon,#1e1b22)] text-[#eeece5] [font-family:var(--font-body)] text-[10px] large:text-[11px] font-[700] leading-[1em] uppercase"
+          style="{{ badge_style }}"
+          aria-hidden="true">
+          <p>{{ block.settings.badge_text }}</p>
+        </div>
+      {%- endif -%}
+
+      {%- if block.settings.image != blank -%}
+        <div
+          class="product-top__pack-option__image-wrap aspect-square w-full max-w-[56px] overflow-hidden"
+          aria-hidden="true">
+          {%- render "component__lazyload-image",
+            image: block.settings.image,
+            width: 160,
+            widths: "80,120,160",
+            sizes: "56px",
+            alt: "",
+            class: "w-full h-full block object-contain" -%}
+        </div>
+      {%- endif -%}
+
+      <div
+        class="product-top__pack-option__label [font-family:var(--font-body)] text-[12px] large:text-[14px] font-[700] leading-[1.3] uppercase"
+        aria-hidden="true">
+        <p>{{ pack_label }}</p>
+      </div>
+
+      <div
+        class="product-top__pack-option__prices flex flex-wrap items-baseline gap-x-[6px] gap-y-[2px]"
+        aria-hidden="true">
+        <span
+          class="product-top__pack-option__price [font-family:var(--font-heading-h2)] text-[22px] large:text-[26px] font-[500] leading-[1]"
+          x-text='formatPrice({{ pack_totals }}.price)'>
+          {{- pack_price | money_without_trailing_zeros -}}
+        </span>
+        <span
+          class="product-top__pack-option__compare [font-family:var(--font-body)] text-[12px] font-[700] leading-[1] line-through opacity-40"
+          x-show='{{ pack_totals }}.savings > 0'
+          x-text='formatPrice({{ pack_totals }}.compare)'
+          {%- if pack_savings <= 0 %} style="display: none;"{% endif %}>
+          {{- pack_compare_price | money_without_trailing_zeros -}}
+        </span>
+      </div>
+
+      {%- if show_savings -%}
+        <div
+          class="product-top__pack-option__savings [font-family:var(--font-body)] text-[12px] font-[700] leading-[1.3] uppercase [color:var(--pack-savings-color,#647949)]"
+          aria-hidden="true"
+          x-show='{{ pack_totals }}.savings > 0'
+          {%- if pack_savings <= 0 %} style="display: none;"{% endif %}>
+          <p
+            data-savings-label="{{ savings_template | escape }}"
+            x-text='$el.dataset.savingsLabel.replace("[amount]", formatPrice({{ pack_totals }}.savings))'>
+            {{- savings_label -}}
+          </p>
+        </div>
+      {%- endif -%}
+
+    </div>
+  </div>
+{%- endif -%}
+
+{% schema %}
+{
+  "name": "Pack Option",
+  "class": "product-top__pack-option-wrapper",
+  "settings": [
+    {
+      "type": "header",
+      "content": "Pack"
+    },
+    {
+      "type": "text",
+      "id": "label",
+      "label": "Label",
+      "default": "1 bottle"
+    },
+    {
+      "type": "number",
+      "id": "quantity",
+      "label": "Quantity",
+      "default": 1,
+      "info": "Number of units of the selected variant added to the cart."
+    },
+    {
+      "type": "image_picker",
+      "id": "image",
+      "label": "Card Image",
+      "info": "Optional. Leave empty for a text-only card."
+    },
+    {
+      "type": "checkbox",
+      "id": "selected_by_default",
+      "label": "Selected by Default",
+      "default": false,
+      "info": "If no pack is marked, the first pack is selected."
+    },
+    {
+      "type": "header",
+      "content": "Pack Pricing"
+    },
+    {
+      "type": "paragraph",
+      "content": "Display only. The cart only charges the discounted price when a matching Shopify discount (e.g. an automatic volume discount) is active."
+    },
+    {
+      "type": "select",
+      "id": "discount_type",
+      "label": "Discount Type",
+      "options": [
+        { "value": "", "label": "None" },
+        { "value": "percentage", "label": "Percentage" },
+        { "value": "fixed", "label": "Fixed Amount" }
+      ],
+      "default": ""
+    },
+    {
+      "type": "number",
+      "id": "discount_value",
+      "label": "Discount Value",
+      "default": 0,
+      "info": "Percentage (e.g. 10) or amount in your store currency (e.g. 6).",
+      "visible_if": "{{ block.settings.discount_type != '' }}"
+    },
+    {
+      "type": "checkbox",
+      "id": "show_savings",
+      "label": "Show Savings",
+      "default": true
+    },
+    {
+      "type": "text",
+      "id": "savings_label",
+      "label": "Savings Label",
+      "default": "Save [amount]",
+      "info": "[amount] is replaced with the savings.",
+      "visible_if": "{{ block.settings.show_savings }}"
+    },
+    {
+      "type": "header",
+      "content": "Badge"
+    },
+    {
+      "type": "text",
+      "id": "badge_text",
+      "label": "Badge Text",
+      "info": "e.g. Most Popular, Best Value. Leave empty to hide."
+    },
+    {
+      "type": "color",
+      "id": "badge_color",
+      "label": "Badge Text Color",
+      "default": "#eeece5"
+    },
+    {
+      "type": "color",
+      "id": "badge_color_background",
+      "label": "Badge Background Color",
+      "default": "#1e1b22"
+    },
+    {
+      "type": "header",
+      "content": "Block Layout Controls"
+    },
+    {
+      "type": "paragraph",
+      "content": "Width Settings"
+    },
+    {
+      "type": "checkbox",
+      "id": "enable_width_settings",
+      "label": "Enable Width Settings",
+      "default": false
+    },
+    {
+      "type": "checkbox",
+      "id": "width_mobile",
+      "label": "Width - Mobile",
+      "default": false,
+      "visible_if": "{{ block.settings.enable_width_settings }}"
+    },
+    {
+      "type": "number",
+      "id": "width_mobile_value",
+      "label": "Width Value - Mobile",
+      "default": 0,
+      "visible_if": "{{ block.settings.width_mobile and block.settings.width_mobile_unit != 'custom' }}"
+    },
+    {
+      "type": "text",
+      "id": "width_mobile_custom",
+      "label": "Width Custom - Mobile",
+      "info": "Use this for custom values or calculations like calc(100% / 3).",
+      "visible_if": "{{ block.settings.width_mobile and block.settings.width_mobile_unit == 'custom' }}"
+    },
+    {
+      "type": "select",
+      "id": "width_mobile_unit",
+      "label": "Width Unit - Mobile",
+      "options": [
+        { "value": "px", "label": "Pixels (px)" },
+        { "value": "%", "label": "Percent (%)" },
+        { "value": "vw", "label": "Viewport Width (vw)" },
+        { "value": "custom", "label": "Custom" }
+      ],
+      "default": "px",
+      "visible_if": "{{ block.settings.width_mobile }}"
+    },
+    {
+      "type": "checkbox",
+      "id": "width_desktop",
+      "label": "Width - Desktop",
+      "default": false,
+      "visible_if": "{{ block.settings.enable_width_settings }}"
+    },
+    {
+      "type": "number",
+      "id": "width_desktop_value",
+      "label": "Width Value - Desktop",
+      "default": 0,
+      "visible_if": "{{ block.settings.width_desktop and block.settings.width_desktop_unit != 'custom' }}"
+    },
+    {
+      "type": "text",
+      "id": "width_desktop_custom",
+      "label": "Width Custom - Desktop",
+      "info": "Use this for custom values or calculations like calc(100% / 3).",
+      "visible_if": "{{ block.settings.width_desktop and block.settings.width_desktop_unit == 'custom' }}"
+    },
+    {
+      "type": "select",
+      "id": "width_desktop_unit",
+      "label": "Width Unit - Desktop",
+      "options": [
+        { "value": "px", "label": "Pixels (px)" },
+        { "value": "%", "label": "Percent (%)" },
+        { "value": "vw", "label": "Viewport Width (vw)" },
+        { "value": "custom", "label": "Custom" }
+      ],
+      "default": "px",
+      "visible_if": "{{ block.settings.width_desktop }}"
+    },
+    {
+      "type": "checkbox",
+      "id": "max_width_mobile",
+      "label": "Max Width - Mobile",
+      "default": false,
+      "visible_if": "{{ block.settings.enable_width_settings }}"
+    },
+    {
+      "type": "number",
+      "id": "max_width_mobile_value",
+      "label": "Max Width Value - Mobile",
+      "default": 0,
+      "visible_if": "{{ block.settings.max_width_mobile and block.settings.max_width_mobile_unit != 'custom' }}"
+    },
+    {
+      "type": "text",
+      "id": "max_width_mobile_custom",
+      "label": "Max Width Custom - Mobile",
+      "info": "Use this for custom values or calculations like calc(100% / 3).",
+      "visible_if": "{{ block.settings.max_width_mobile and block.settings.max_width_mobile_unit == 'custom' }}"
+    },
+    {
+      "type": "select",
+      "id": "max_width_mobile_unit",
+      "label": "Max Width Unit - Mobile",
+      "options": [
+        { "value": "px", "label": "Pixels (px)" },
+        { "value": "%", "label": "Percent (%)" },
+        { "value": "vw", "label": "Viewport Width (vw)" },
+        { "value": "custom", "label": "Custom" }
+      ],
+      "default": "px",
+      "visible_if": "{{ block.settings.max_width_mobile }}"
+    },
+    {
+      "type": "checkbox",
+      "id": "max_width_desktop",
+      "label": "Max Width - Desktop",
+      "default": false,
+      "visible_if": "{{ block.settings.enable_width_settings }}"
+    },
+    {
+      "type": "number",
+      "id": "max_width_desktop_value",
+      "label": "Max Width Value - Desktop",
+      "default": 0,
+      "visible_if": "{{ block.settings.max_width_desktop and block.settings.max_width_desktop_unit != 'custom' }}"
+    },
+    {
+      "type": "text",
+      "id": "max_width_desktop_custom",
+      "label": "Max Width Custom - Desktop",
+      "info": "Use this for custom values or calculations like calc(100% / 3).",
+      "visible_if": "{{ block.settings.max_width_desktop and block.settings.max_width_desktop_unit == 'custom' }}"
+    },
+    {
+      "type": "select",
+      "id": "max_width_desktop_unit",
+      "label": "Max Width Unit - Desktop",
+      "options": [
+        { "value": "px", "label": "Pixels (px)" },
+        { "value": "%", "label": "Percent (%)" },
+        { "value": "vw", "label": "Viewport Width (vw)" },
+        { "value": "custom", "label": "Custom" }
+      ],
+      "default": "px",
+      "visible_if": "{{ block.settings.max_width_desktop }}"
+    },
+    {
+      "type": "paragraph",
+      "content": "Padding Settings"
+    },
+    {
+      "type": "checkbox",
+      "id": "enable_padding_settings",
+      "label": "Enable Padding Settings",
+      "default": false
+    },
+    {
+      "type": "checkbox",
+      "id": "padding_x_mobile",
+      "label": "Padding X - Mobile",
+      "default": false,
+      "visible_if": "{{ block.settings.enable_padding_settings }}"
+    },
+    {
+      "type": "number",
+      "id": "padding_left_mobile",
+      "label": "Padding Left - Mobile",
+      "default": 0,
+      "visible_if": "{{ block.settings.padding_x_mobile }}"
+    },
+    {
+      "type": "number",
+      "id": "padding_right_mobile",
+      "label": "Padding Right - Mobile",
+      "default": 0,
+      "visible_if": "{{ block.settings.padding_x_mobile }}"
+    },
+    {
+      "type": "checkbox",
+      "id": "padding_y_mobile",
+      "label": "Padding Y - Mobile",
+      "default": false,
+      "visible_if": "{{ block.settings.enable_padding_settings }}"
+    },
+    {
+      "type": "number",
+      "id": "padding_top_mobile",
+      "label": "Padding Top - Mobile",
+      "default": 0,
+      "visible_if": "{{ block.settings.padding_y_mobile }}"
+    },
+    {
+      "type": "number",
+      "id": "padding_bottom_mobile",
+      "label": "Padding Bottom - Mobile",
+      "default": 0,
+      "visible_if": "{{ block.settings.padding_y_mobile }}"
+    },
+    {
+      "type": "checkbox",
+      "id": "padding_x_desktop",
+      "label": "Padding X - Desktop",
+      "default": false,
+      "visible_if": "{{ block.settings.enable_padding_settings }}"
+    },
+    {
+      "type": "number",
+      "id": "padding_left_desktop",
+      "label": "Padding Left - Desktop",
+      "default": 0,
+      "visible_if": "{{ block.settings.padding_x_desktop }}"
+    },
+    {
+      "type": "number",
+      "id": "padding_right_desktop",
+      "label": "Padding Right - Desktop",
+      "default": 0,
+      "visible_if": "{{ block.settings.padding_x_desktop }}"
+    },
+    {
+      "type": "checkbox",
+      "id": "padding_y_desktop",
+      "label": "Padding Y - Desktop",
+      "default": false,
+      "visible_if": "{{ block.settings.enable_padding_settings }}"
+    },
+    {
+      "type": "number",
+      "id": "padding_top_desktop",
+      "label": "Padding Top - Desktop",
+      "default": 0,
+      "visible_if": "{{ block.settings.padding_y_desktop }}"
+    },
+    {
+      "type": "number",
+      "id": "padding_bottom_desktop",
+      "label": "Padding Bottom - Desktop",
+      "default": 0,
+      "visible_if": "{{ block.settings.padding_y_desktop }}"
+    },
+    {
+      "type": "paragraph",
+      "content": "Margin Settings"
+    },
+    {
+      "type": "checkbox",
+      "id": "enable_margin_settings",
+      "label": "Enable Margin Settings",
+      "default": false
+    },
+    {
+      "type": "checkbox",
+      "id": "margin_x_mobile",
+      "label": "Margin X - Mobile",
+      "default": false,
+      "visible_if": "{{ block.settings.enable_margin_settings }}"
+    },
+    {
+      "type": "number",
+      "id": "margin_left_mobile",
+      "label": "Margin Left - Mobile",
+      "default": 0,
+      "visible_if": "{{ block.settings.margin_x_mobile }}"
+    },
+    {
+      "type": "number",
+      "id": "margin_right_mobile",
+      "label": "Margin Right - Mobile",
+      "default": 0,
+      "visible_if": "{{ block.settings.margin_x_mobile }}"
+    },
+    {
+      "type": "checkbox",
+      "id": "margin_y_mobile",
+      "label": "Margin Y - Mobile",
+      "default": false,
+      "visible_if": "{{ block.settings.enable_margin_settings }}"
+    },
+    {
+      "type": "number",
+      "id": "margin_top_mobile",
+      "label": "Margin Top - Mobile",
+      "default": 0,
+      "visible_if": "{{ block.settings.margin_y_mobile }}"
+    },
+    {
+      "type": "number",
+      "id": "margin_bottom_mobile",
+      "label": "Margin Bottom - Mobile",
+      "default": 0,
+      "visible_if": "{{ block.settings.margin_y_mobile }}"
+    },
+    {
+      "type": "checkbox",
+      "id": "margin_x_desktop",
+      "label": "Margin X - Desktop",
+      "default": false,
+      "visible_if": "{{ block.settings.enable_margin_settings }}"
+    },
+    {
+      "type": "number",
+      "id": "margin_left_desktop",
+      "label": "Margin Left - Desktop",
+      "default": 0,
+      "visible_if": "{{ block.settings.margin_x_desktop }}"
+    },
+    {
+      "type": "number",
+      "id": "margin_right_desktop",
+      "label": "Margin Right - Desktop",
+      "default": 0,
+      "visible_if": "{{ block.settings.margin_x_desktop }}"
+    },
+    {
+      "type": "checkbox",
+      "id": "margin_y_desktop",
+      "label": "Margin Y - Desktop",
+      "default": false,
+      "visible_if": "{{ block.settings.enable_margin_settings }}"
+    },
+    {
+      "type": "number",
+      "id": "margin_top_desktop",
+      "label": "Margin Top - Desktop",
+      "default": 0,
+      "visible_if": "{{ block.settings.margin_y_desktop }}"
+    },
+    {
+      "type": "number",
+      "id": "margin_bottom_desktop",
+      "label": "Margin Bottom - Desktop",
+      "default": 0,
+      "visible_if": "{{ block.settings.margin_y_desktop }}"
+    }
+  ],
+  "blocks": [],
+  "presets": [
+    {
+      "name": "Pack Option"
+    }
+  ]
+}
+{% endschema %}

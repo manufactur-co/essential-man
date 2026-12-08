@@ -470,6 +470,76 @@
               },
               "blocks": {}
             },
+            "pack_selector_Pk4sLt": {
+              "type": "_product-top__pack-selector",
+              "name": "Pack Selector",
+              "settings": {
+                "label": "",
+                "savings_color": "#647949",
+                "enable_margin_settings": true,
+                "margin_y_mobile": true,
+                "margin_top_mobile": 0,
+                "margin_bottom_mobile": 18,
+                "margin_y_desktop": true,
+                "margin_top_desktop": 0,
+                "margin_bottom_desktop": 18
+              },
+              "blocks": {
+                "pack_option_1_Pq7aRt": {
+                  "type": "_product-top__pack-option",
+                  "settings": {
+                    "label": "1 bottle",
+                    "quantity": 1,
+                    "selected_by_default": false,
+                    "discount_type": "",
+                    "discount_value": 0,
+                    "show_savings": true,
+                    "savings_label": "Save [amount]",
+                    "badge_text": "",
+                    "badge_color": "#eeece5",
+                    "badge_color_background": "#1e1b22"
+                  },
+                  "blocks": {}
+                },
+                "pack_option_2_Vw3xYz": {
+                  "type": "_product-top__pack-option",
+                  "settings": {
+                    "label": "2 bottles",
+                    "quantity": 2,
+                    "selected_by_default": true,
+                    "discount_type": "fixed",
+                    "discount_value": 6,
+                    "show_savings": true,
+                    "savings_label": "Save [amount]",
+                    "badge_text": "Most Popular",
+                    "badge_color": "#eeece5",
+                    "badge_color_background": "#1e1b22"
+                  },
+                  "blocks": {}
+                },
+                "pack_option_3_Bc8dEf": {
+                  "type": "_product-top__pack-option",
+                  "settings": {
+                    "label": "3 bottles",
+                    "quantity": 3,
+                    "selected_by_default": false,
+                    "discount_type": "fixed",
+                    "discount_value": 15,
+                    "show_savings": true,
+                    "savings_label": "Save [amount]",
+                    "badge_text": "Best Value",
+                    "badge_color": "#1e1b22",
+                    "badge_color_background": "#9fa7aa"
+                  },
+                  "blocks": {}
+                }
+              },
+              "block_order": [
+                "pack_option_1_Pq7aRt",
+                "pack_option_2_Vw3xYz",
+                "pack_option_3_Bc8dEf"
+              ]
+            },
             "submit_button_efg123": {
               "type": "_product-top__submit-button",
               "settings": {
@@ -689,6 +759,14 @@
                 "bg_color": "#d5d1c8",
                 "heading_color": "#1e1b22",
                 "caption_color": "#1e1b22",
+                "comparison_heading_left": "Essential Man",
+                "comparison_heading_right": "Most Powders",
+                "comparison_row_1_left": "4 oz bottle, twice the powder",
+                "comparison_row_1_right": "2 oz bottles that run out fast",
+                "comparison_row_2_left": "",
+                "comparison_row_2_right": "",
+                "comparison_row_3_left": "",
+                "comparison_row_3_right": "",
                 "enable_width_settings": false,
                 "width_mobile": false,
                 "width_mobile_value": 0,
@@ -805,6 +883,7 @@
             "divider_mno345",
             "price_pqr678",
             "description_stu901",
+            "pack_selector_Pk4sLt",
             "submit_button_efg123",
             "quick_add_hij456",
             "product_top_trust_icons_jCaDCY",

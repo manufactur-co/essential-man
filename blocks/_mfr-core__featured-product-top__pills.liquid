@@ -1,0 +1,447 @@
+{%- assign pills_ns = block.settings.metafield_namespace | default: "mfr_fields" -%}
+{%- assign pills_key = block.settings.metafield_key | default: "product_benefits_shorter" -%}
+{%- assign pills_metafield = section.settings.product.metafields[pills_ns][pills_key] -%}
+
+{%- if block.settings.items != blank -%}
+  {%- assign pill_items = block.settings.items | newline_to_br | split: "<br />" -%}
+{%- else -%}
+  {%- assign pill_items = pills_metafield.value -%}
+{%- endif -%}
+
+{%- capture pill_style -%}
+  {%- if block.settings.pill_color != blank and block.settings.pill_color != 'rgba(0,0,0,0)' -%}--pill-color: {{ block.settings.pill_color }};{%- endif -%}
+  {%- if block.settings.pill_color_background != blank and block.settings.pill_color_background != 'rgba(0,0,0,0)' -%}--pill-bg: {{ block.settings.pill_color_background }};{%- endif -%}
+{%- endcapture -%}
+
+{%- if block.settings.pill_style == "outline" -%}
+  {%- assign pill_class = "border border-current bg-transparent" -%}
+{%- else -%}
+  {%- assign pill_class = "bg-[var(--pill-bg,var(--soft-stone,#d5d1c8))] text-[color:var(--pill-color,var(--carbon,#1e1b22))]" -%}
+{%- endif -%}
+
+{%- render "settings__block-layout-controls" -%}
+
+{%- if pill_items != blank -%}
+  <div class="featured-product-top__pills w-full">
+    <div
+      class="featured-product-top__pills__inner flex flex-wrap gap-[8px]"
+      style="{{ pill_style }}">
+      {%- for pill in pill_items -%}
+        {%- assign pill_text = pill | strip -%}
+        {%- if pill_text != blank -%}
+          <div class="featured-product-top__pills__pill {{ pill_class }} rounded-[5px] px-[8px] py-[7px] [font-family:var(--font-body)] text-[12px] font-[700] leading-[1em] uppercase">
+            <p>{{ pill_text }}</p>
+          </div>
+        {%- endif -%}
+      {%- endfor -%}
+    </div>
+  </div>
+{%- endif -%}
+
+{% schema %}
+{
+  "name": "Pills",
+  "class": "featured-product-top__pills-wrapper",
+  "settings": [
+    {
+      "type": "header",
+      "content": "Content"
+    },
+    {
+      "type": "paragraph",
+      "content": "Shows a list metafield of the section's product as pills, the same data the product page uses for its image pills."
+    },
+    {
+      "type": "text",
+      "id": "metafield_namespace",
+      "label": "Metafield Namespace",
+      "default": "mfr_fields"
+    },
+    {
+      "type": "text",
+      "id": "metafield_key",
+      "label": "Metafield Key",
+      "default": "product_benefits_shorter",
+      "info": "Accepts a list of single line text."
+    },
+    {
+      "type": "textarea",
+      "id": "items",
+      "label": "Custom Pills",
+      "info": "Optional. One pill per line. Replaces the metafield pills when filled in."
+    },
+    {
+      "type": "header",
+      "content": "Style"
+    },
+    {
+      "type": "select",
+      "id": "pill_style",
+      "label": "Pill Style",
+      "options": [
+        { "value": "filled", "label": "Filled" },
+        { "value": "outline", "label": "Outline" }
+      ],
+      "default": "filled"
+    },
+    {
+      "type": "color",
+      "id": "pill_color",
+      "label": "Pill Text Color",
+      "default": "#1e1b22",
+      "visible_if": "{{ block.settings.pill_style == 'filled' }}"
+    },
+    {
+      "type": "color",
+      "id": "pill_color_background",
+      "label": "Pill Background Color",
+      "default": "#d5d1c8",
+      "visible_if": "{{ block.settings.pill_style == 'filled' }}"
+    },
+    {
+      "type": "header",
+      "content": "Block Layout Controls"
+    },
+    {
+      "type": "paragraph",
+      "content": "Width Settings"
+    },
+    {
+      "type": "checkbox",
+      "id": "enable_width_settings",
+      "label": "Enable Width Settings",
+      "default": false
+    },
+    {
+      "type": "checkbox",
+      "id": "width_mobile",
+      "label": "Width - Mobile",
+      "default": false,
+      "visible_if": "{{ block.settings.enable_width_settings }}"
+    },
+    {
+      "type": "number",
+      "id": "width_mobile_value",
+      "label": "Width Value - Mobile",
+      "default": 0,
+      "visible_if": "{{ block.settings.width_mobile and block.settings.width_mobile_unit != 'custom' }}"
+    },
+    {
+      "type": "text",
+      "id": "width_mobile_custom",
+      "label": "Width Custom - Mobile",
+      "info": "Use this for custom values or calculations like calc(100% / 3).",
+      "visible_if": "{{ block.settings.width_mobile and block.settings.width_mobile_unit == 'custom' }}"
+    },
+    {
+      "type": "select",
+      "id": "width_mobile_unit",
+      "label": "Width Unit - Mobile",
+      "options": [
+        { "value": "px", "label": "Pixels (px)" },
+        { "value": "%", "label": "Percent (%)" },
+        { "value": "vw", "label": "Viewport Width (vw)" },
+        { "value": "custom", "label": "Custom" }
+      ],
+      "default": "px",
+      "visible_if": "{{ block.settings.width_mobile }}"
+    },
+    {
+      "type": "checkbox",
+      "id": "width_desktop",
+      "label": "Width - Desktop",
+      "default": false,
+      "visible_if": "{{ block.settings.enable_width_settings }}"
+    },
+    {
+      "type": "number",
+      "id": "width_desktop_value",
+      "label": "Width Value - Desktop",
+      "default": 0,
+      "visible_if": "{{ block.settings.width_desktop and block.settings.width_desktop_unit != 'custom' }}"
+    },
+    {
+      "type": "text",
+      "id": "width_desktop_custom",
+      "label": "Width Custom - Desktop",
+      "info": "Use this for custom values or calculations like calc(100% / 3).",
+      "visible_if": "{{ block.settings.width_desktop and block.settings.width_desktop_unit == 'custom' }}"
+    },
+    {
+      "type": "select",
+      "id": "width_desktop_unit",
+      "label": "Width Unit - Desktop",
+      "options": [
+        { "value": "px", "label": "Pixels (px)" },
+        { "value": "%", "label": "Percent (%)" },
+        { "value": "vw", "label": "Viewport Width (vw)" },
+        { "value": "custom", "label": "Custom" }
+      ],
+      "default": "px",
+      "visible_if": "{{ block.settings.width_desktop }}"
+    },
+    {
+      "type": "checkbox",
+      "id": "max_width_mobile",
+      "label": "Max Width - Mobile",
+      "default": false,
+      "visible_if": "{{ block.settings.enable_width_settings }}"
+    },
+    {
+      "type": "number",
+      "id": "max_width_mobile_value",
+      "label": "Max Width Value - Mobile",
+      "default": 0,
+      "visible_if": "{{ block.settings.max_width_mobile and block.settings.max_width_mobile_unit != 'custom' }}"
+    },
+    {
+      "type": "text",
+      "id": "max_width_mobile_custom",
+      "label": "Max Width Custom - Mobile",
+      "info": "Use this for custom values or calculations like calc(100% / 3).",
+      "visible_if": "{{ block.settings.max_width_mobile and block.settings.max_width_mobile_unit == 'custom' }}"
+    },
+    {
+      "type": "select",
+      "id": "max_width_mobile_unit",
+      "label": "Max Width Unit - Mobile",
+      "options": [
+        { "value": "px", "label": "Pixels (px)" },
+        { "value": "%", "label": "Percent (%)" },
+        { "value": "vw", "label": "Viewport Width (vw)" },
+        { "value": "custom", "label": "Custom" }
+      ],
+      "default": "px",
+      "visible_if": "{{ block.settings.max_width_mobile }}"
+    },
+    {
+      "type": "checkbox",
+      "id": "max_width_desktop",
+      "label": "Max Width - Desktop",
+      "default": false,
+      "visible_if": "{{ block.settings.enable_width_settings }}"
+    },
+    {
+      "type": "number",
+      "id": "max_width_desktop_value",
+      "label": "Max Width Value - Desktop",
+      "default": 0,
+      "visible_if": "{{ block.settings.max_width_desktop and block.settings.max_width_desktop_unit != 'custom' }}"
+    },
+    {
+      "type": "text",
+      "id": "max_width_desktop_custom",
+      "label": "Max Width Custom - Desktop",
+      "info": "Use this for custom values or calculations like calc(100% / 3).",
+      "visible_if": "{{ block.settings.max_width_desktop and block.settings.max_width_desktop_unit == 'custom' }}"
+    },
+    {
+      "type": "select",
+      "id": "max_width_desktop_unit",
+      "label": "Max Width Unit - Desktop",
+      "options": [
+        { "value": "px", "label": "Pixels (px)" },
+        { "value": "%", "label": "Percent (%)" },
+        { "value": "vw", "label": "Viewport Width (vw)" },
+        { "value": "custom", "label": "Custom" }
+      ],
+      "default": "px",
+      "visible_if": "{{ block.settings.max_width_desktop }}"
+    },
+    {
+      "type": "paragraph",
+      "content": "Padding Settings"
+    },
+    {
+      "type": "checkbox",
+      "id": "enable_padding_settings",
+      "label": "Enable Padding Settings",
+      "default": false
+    },
+    {
+      "type": "checkbox",
+      "id": "padding_x_mobile",
+      "label": "Padding X - Mobile",
+      "default": false,
+      "visible_if": "{{ block.settings.enable_padding_settings }}"
+    },
+    {
+      "type": "number",
+      "id": "padding_left_mobile",
+      "label": "Padding Left - Mobile",
+      "default": 0,
+      "visible_if": "{{ block.settings.padding_x_mobile }}"
+    },
+    {
+      "type": "number",
+      "id": "padding_right_mobile",
+      "label": "Padding Right - Mobile",
+      "default": 0,
+      "visible_if": "{{ block.settings.padding_x_mobile }}"
+    },
+    {
+      "type": "checkbox",
+      "id": "padding_y_mobile",
+      "label": "Padding Y - Mobile",
+      "default": false,
+      "visible_if": "{{ block.settings.enable_padding_settings }}"
+    },
+    {
+      "type": "number",
+      "id": "padding_top_mobile",
+      "label": "Padding Top - Mobile",
+      "default": 0,
+      "visible_if": "{{ block.settings.padding_y_mobile }}"
+    },
+    {
+      "type": "number",
+      "id": "padding_bottom_mobile",
+      "label": "Padding Bottom - Mobile",
+      "default": 0,
+      "visible_if": "{{ block.settings.padding_y_mobile }}"
+    },
+    {
+      "type": "checkbox",
+      "id": "padding_x_desktop",
+      "label": "Padding X - Desktop",
+      "default": false,
+      "visible_if": "{{ block.settings.enable_padding_settings }}"
+    },
+    {
+      "type": "number",
+      "id": "padding_left_desktop",
+      "label": "Padding Left - Desktop",
+      "default": 0,
+      "visible_if": "{{ block.settings.padding_x_desktop }}"
+    },
+    {
+      "type": "number",
+      "id": "padding_right_desktop",
+      "label": "Padding Right - Desktop",
+      "default": 0,
+      "visible_if": "{{ block.settings.padding_x_desktop }}"
+    },
+    {
+      "type": "checkbox",
+      "id": "padding_y_desktop",
+      "label": "Padding Y - Desktop",
+      "default": false,
+      "visible_if": "{{ block.settings.enable_padding_settings }}"
+    },
+    {
+      "type": "number",
+      "id": "padding_top_desktop",
+      "label": "Padding Top - Desktop",
+      "default": 0,
+      "visible_if": "{{ block.settings.padding_y_desktop }}"
+    },
+    {
+      "type": "number",
+      "id": "padding_bottom_desktop",
+      "label": "Padding Bottom - Desktop",
+      "default": 0,
+      "visible_if": "{{ block.settings.padding_y_desktop }}"
+    },
+    {
+      "type": "paragraph",
+      "content": "Margin Settings"
+    },
+    {
+      "type": "checkbox",
+      "id": "enable_margin_settings",
+      "label": "Enable Margin Settings",
+      "default": false
+    },
+    {
+      "type": "checkbox",
+      "id": "margin_x_mobile",
+      "label": "Margin X - Mobile",
+      "default": false,
+      "visible_if": "{{ block.settings.enable_margin_settings }}"
+    },
+    {
+      "type": "number",
+      "id": "margin_left_mobile",
+      "label": "Margin Left - Mobile",
+      "default": 0,
+      "visible_if": "{{ block.settings.margin_x_mobile }}"
+    },
+    {
+      "type": "number",
+      "id": "margin_right_mobile",
+      "label": "Margin Right - Mobile",
+      "default": 0,
+      "visible_if": "{{ block.settings.margin_x_mobile }}"
+    },
+    {
+      "type": "checkbox",
+      "id": "margin_y_mobile",
+      "label": "Margin Y - Mobile",
+      "default": false,
+      "visible_if": "{{ block.settings.enable_margin_settings }}"
+    },
+    {
+      "type": "number",
+      "id": "margin_top_mobile",
+      "label": "Margin Top - Mobile",
+      "default": 0,
+      "visible_if": "{{ block.settings.margin_y_mobile }}"
+    },
+    {
+      "type": "number",
+      "id": "margin_bottom_mobile",
+      "label": "Margin Bottom - Mobile",
+      "default": 0,
+      "visible_if": "{{ block.settings.margin_y_mobile }}"
+    },
+    {
+      "type": "checkbox",
+      "id": "margin_x_desktop",
+      "label": "Margin X - Desktop",
+      "default": false,
+      "visible_if": "{{ block.settings.enable_margin_settings }}"
+    },
+    {
+      "type": "number",
+      "id": "margin_left_desktop",
+      "label": "Margin Left - Desktop",
+      "default": 0,
+      "visible_if": "{{ block.settings.margin_x_desktop }}"
+    },
+    {
+      "type": "number",
+      "id": "margin_right_desktop",
+      "label": "Margin Right - Desktop",
+      "default": 0,
+      "visible_if": "{{ block.settings.margin_x_desktop }}"
+    },
+    {
+      "type": "checkbox",
+      "id": "margin_y_desktop",
+      "label": "Margin Y - Desktop",
+      "default": false,
+      "visible_if": "{{ block.settings.enable_margin_settings }}"
+    },
+    {
+      "type": "number",
+      "id": "margin_top_desktop",
+      "label": "Margin Top - Desktop",
+      "default": 0,
+      "visible_if": "{{ block.settings.margin_y_desktop }}"
+    },
+    {
+      "type": "number",
+      "id": "margin_bottom_desktop",
+      "label": "Margin Bottom - Desktop",
+      "default": 0,
+      "visible_if": "{{ block.settings.margin_y_desktop }}"
+    }
+  ],
+  "blocks": [],
+  "presets": [
+    {
+      "name": "Pills"
+    }
+  ]
+}
+{% endschema %}

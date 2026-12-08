@@ -1,0 +1,79 @@
+@import "../variables";
+@import "../tools/util/util";
+@import "../tools/mixins";
+@import "../site-specifics";
+
+.mfr-core__featured-product-top {
+  .featured-product-top__images {
+    // Flickity generated DOM
+    .flickity-viewport {
+      transition: $global-transition;
+    }
+
+    .flickity-page-dots {
+      position: absolute !important;
+      bottom: rem-calc(16) !important;
+      left: 50% !important;
+      transform: translateX(-50%) !important;
+      width: auto !important;
+      display: flex !important;
+      gap: rem-calc(6) !important;
+      margin: 0 !important;
+
+      .dot {
+        display: block;
+        width: rem-calc(40);
+        height: rem-calc(2);
+        border-radius: rem-calc(1);
+        margin: 0;
+        background: currentColor;
+        opacity: 0.2;
+
+        &.is-selected {
+          opacity: 1;
+        }
+      }
+    }
+
+    .flickity-prev-next-button {
+      width: rem-calc(42);
+      height: rem-calc(42);
+      border-radius: 50%;
+      background: white;
+      border: rem-calc(1.5) solid currentColor;
+      top: 50%;
+      transform: translateY(-50%);
+
+      &.previous {
+        left: rem-calc(20);
+      }
+
+      &.next {
+        right: rem-calc(20);
+      }
+
+      .flickity-button-icon {
+        width: 40%;
+        height: 40%;
+        left: 30%;
+        top: 30%;
+      }
+    }
+  }
+
+  .featured-product-top__info {
+    @include breakpoint(large up) {
+      position: sticky;
+      top: var(--top-offset);
+    }
+  }
+}
+
+// Mobile sticky bar lives outside the section (teleported to <body>), so
+// reserve room at the end of the page while it is showing. The body class
+// is toggled by the Add To Cart block.
+body.has-featured-product-top-sticky-bar {
+  @include breakpoint(medium down) {
+    padding-bottom: calc(#{rem-calc(66)} + env(safe-area-inset-bottom));
+  }
+}

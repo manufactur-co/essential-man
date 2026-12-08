@@ -1,0 +1,550 @@
+{%- assign featured_product = section.settings.product -%}
+{%- assign featured_variant = featured_product.selected_or_first_available_variant -%}
+{%- assign product_form_id = "featured-product-top-form-" | append: section.id -%}
+{%- assign sticky_bar_id = "featured-product-top-sticky-" | append: section.id -%}
+{%- assign sticky_bar_title = block.settings.sticky_bar_title | default: featured_product.title -%}
+
+{%- render "settings__block-layout-controls" -%}
+
+{%- if featured_product != blank -%}
+  <div class="featured-product-top__add-to-cart w-full">
+    <div class="featured-product-top__add-to-cart__inner w-full">
+      {%- form 'product',
+        featured_product,
+        id: product_form_id,
+        class: 'form',
+        novalidate: 'novalidate',
+        data-type: 'add-to-cart-form',
+        x-data: 'MFRProductForm()'
+      -%}
+        <input
+          type="hidden"
+          name="id"
+          value="{{ featured_variant.id }}"
+          :value='variantId'>
+        <input
+          type="hidden"
+          name="quantity"
+          value="1"
+          :value='quantity'>
+        <input
+          type="hidden"
+          name="properties[_nice_title]"
+          value=""
+          :value='niceTitle'
+          :disabled='!niceTitle'
+          disabled>
+
+        <div
+          class="featured-product-top__submit flex flex-col items-stretch justify-start gap-[9px] w-full"
+          {%- if block.settings.enable_sticky_bar %}
+            x-intersect:enter='stickyBarVisible = false'
+            x-intersect:leave='updateStickyBar($el)'
+            @scroll.window.debounce.100ms='updateStickyBar($el)'
+          {%- endif %}>
+          <button
+            class="featured-product-top__submit-button button add-to-cart primary [font-family:var(--font-heading-h2)] text-[15px] font-[500] uppercase leading-[36px] w-full rounded-[5px] px-5 py-2.5"
+            type="submit"
+            data-inview
+            :disabled='!available'
+            @click='$store.offCanvasCart?.openOffcanvas()'>
+            <span
+              class="featured-product-top__submit-label"
+              x-show='available'>
+              {{ block.settings.add_to_cart_label | default: "Add To Cart" }}
+              {%- if block.settings.show_price -%}
+                <span class="featured-product-top__submit-separator"> &mdash; </span>
+                <template x-if='currentCompareAtPrice'>
+                  <span
+                    class="featured-product-top__submit-compare line-through opacity-60"
+                    x-text='currentCompareAtPrice'></span>
+                </template>
+                <span
+                  class="featured-product-top__submit-price"
+                  x-text='currentPriceValue'>
+                  {{- featured_variant.price | money_without_trailing_zeros -}}
+                </span>
+              {%- endif -%}
+            </span>
+            <span
+              class="featured-product-top__submit-sold-out"
+              x-show='!available'
+              x-cloak>
+              {{ block.settings.sold_out_label | default: "Sold Out" }}
+            </span>
+          </button>
+
+          {%- if block.settings.bottom_caption != blank -%}
+            <div class="featured-product-top__submit-caption [font-family:var(--font-body)] text-[12px] font-[700] leading-[1.5] uppercase opacity-60">
+              <p>{{ block.settings.bottom_caption }}</p>
+            </div>
+          {%- endif -%}
+        </div>
+      {%- endform -%}
+
+      {%- render "script__section", file: "MFRProductForm.js" -%}
+
+      {%- if block.settings.enable_sticky_bar -%}
+        {%- comment -%}
+          Mobile sticky bar. Teleported to <body> so it can sit above the
+          stacked .shopify-section wrappers; the section's color scheme is
+          re-applied to it with its own id. Its button submits the main form.
+        {%- endcomment -%}
+        {%- render "renderer__color-scheme",
+          name: "section",
+          color_scheme: section.settings.color_scheme,
+          selector: "body",
+          section_id: sticky_bar_id -%}
+
+        <template x-teleport="body">
+          <div
+            class="featured-product-top__sticky-bar fixed inset-x-0 bottom-0 z-[50] large:hidden border-t border-current/20 [color:var(--section-text)] [background:var(--section-background)] transition-[transform,visibility] duration-300 ease-out"
+            id="{{ sticky_bar_id }}"
+            {%- if section.settings.bg_color != blank and section.settings.bg_color != 'rgba(0,0,0,0)' %}
+              style="background: {{ section.settings.bg_color }};"
+            {%- endif %}
+            x-effect='document.body.classList.toggle("has-featured-product-top-sticky-bar", stickyBarVisible)'
+            :class='stickyBarVisible ? "visible translate-y-0" : "invisible translate-y-full"'>
+            <div class="featured-product-top__sticky-bar__inner flex items-center justify-between gap-[12px] w-full px-[20px] pt-[10px] pb-[calc(10px_+_env(safe-area-inset-bottom))]">
+              <div class="featured-product-top__sticky-bar__info flex flex-col gap-[2px] min-w-0">
+                <div class="featured-product-top__sticky-bar__title min-w-0 [&>p]:truncate [font-family:var(--font-heading-h2)] text-[16px] font-[500] leading-[1.1] uppercase">
+                  <p>{{ sticky_bar_title }}</p>
+                </div>
+                <div class="featured-product-top__sticky-bar__meta flex items-baseline gap-[6px] [font-family:var(--font-body)] text-[12px] font-[700] leading-[1.3] uppercase opacity-60">
+                  <span
+                    class="featured-product-top__sticky-bar__pack"
+                    x-text='selectedLabel'
+                    x-show='selectedLabel'></span>
+                  <span
+                    class="featured-product-top__sticky-bar__separator"
+                    x-show='selectedLabel'
+                    aria-hidden="true">&middot;</span>
+                  <span
+                    class="featured-product-top__sticky-bar__price"
+                    x-text='currentPriceValue'></span>
+                </div>
+              </div>
+
+              <button
+                class="featured-product-top__sticky-bar__button shrink-0 rounded-[5px] px-[18px] py-[10px] border border-transparent [background:var(--section-primary-button-bg,#1e1b22)] [font-family:var(--font-heading-h2)] text-[14px] font-[500] leading-[24px] uppercase cursor-pointer disabled:opacity-50 disabled:cursor-not-allowed"
+                type="submit"
+                form="{{ product_form_id }}"
+                :disabled='!available'
+                @click='$store.offCanvasCart?.openOffcanvas()'>
+                <span
+                  class="featured-product-top__sticky-bar__label [color:var(--section-primary-button-text,#eeece5)]"
+                  x-show='available'>
+                  {{- block.settings.add_to_cart_label | default: "Add To Cart" -}}
+                </span>
+                <span
+                  class="featured-product-top__sticky-bar__sold-out [color:var(--section-primary-button-text,#eeece5)]"
+                  x-show='!available'
+                  x-cloak>
+                  {{- block.settings.sold_out_label | default: "Sold Out" -}}
+                </span>
+              </button>
+            </div>
+          </div>
+        </template>
+      {%- endif -%}
+    </div>
+  </div>
+{%- endif -%}
+
+{% schema %}
+{
+  "name": "Add To Cart",
+  "class": "featured-product-top__add-to-cart-wrapper",
+  "settings": [
+    {
+      "type": "paragraph",
+      "content": "Adds the selected pack (variant and quantity) to the cart and opens the cart drawer."
+    },
+    {
+      "type": "text",
+      "id": "add_to_cart_label",
+      "label": "Add To Cart Label",
+      "default": "Add To Cart"
+    },
+    {
+      "type": "text",
+      "id": "sold_out_label",
+      "label": "Sold Out Label",
+      "default": "Sold Out"
+    },
+    {
+      "type": "checkbox",
+      "id": "show_price",
+      "label": "Show Price in Button",
+      "default": false
+    },
+    {
+      "type": "text",
+      "id": "bottom_caption",
+      "label": "Bottom Caption"
+    },
+    {
+      "type": "header",
+      "content": "Mobile Sticky Bar"
+    },
+    {
+      "type": "checkbox",
+      "id": "enable_sticky_bar",
+      "label": "Enable Sticky Bar",
+      "default": true,
+      "info": "On mobile and tablet, a bar with the product and an Add To Cart button follows the scroll once the main button is scrolled past."
+    },
+    {
+      "type": "text",
+      "id": "sticky_bar_title",
+      "label": "Sticky Bar Title",
+      "info": "Leave empty to use the product title.",
+      "visible_if": "{{ block.settings.enable_sticky_bar }}"
+    },
+    {
+      "type": "header",
+      "content": "Block Layout Controls"
+    },
+    {
+      "type": "paragraph",
+      "content": "Width Settings"
+    },
+    {
+      "type": "checkbox",
+      "id": "enable_width_settings",
+      "label": "Enable Width Settings",
+      "default": false
+    },
+    {
+      "type": "checkbox",
+      "id": "width_mobile",
+      "label": "Width - Mobile",
+      "default": false,
+      "visible_if": "{{ block.settings.enable_width_settings }}"
+    },
+    {
+      "type": "number",
+      "id": "width_mobile_value",
+      "label": "Width Value - Mobile",
+      "default": 0,
+      "visible_if": "{{ block.settings.width_mobile and block.settings.width_mobile_unit != 'custom' }}"
+    },
+    {
+      "type": "text",
+      "id": "width_mobile_custom",
+      "label": "Width Custom - Mobile",
+      "info": "Use this for custom values or calculations like calc(100% / 3).",
+      "visible_if": "{{ block.settings.width_mobile and block.settings.width_mobile_unit == 'custom' }}"
+    },
+    {
+      "type": "select",
+      "id": "width_mobile_unit",
+      "label": "Width Unit - Mobile",
+      "options": [
+        { "value": "px", "label": "Pixels (px)" },
+        { "value": "%", "label": "Percent (%)" },
+        { "value": "vw", "label": "Viewport Width (vw)" },
+        { "value": "custom", "label": "Custom" }
+      ],
+      "default": "px",
+      "visible_if": "{{ block.settings.width_mobile }}"
+    },
+    {
+      "type": "checkbox",
+      "id": "width_desktop",
+      "label": "Width - Desktop",
+      "default": false,
+      "visible_if": "{{ block.settings.enable_width_settings }}"
+    },
+    {
+      "type": "number",
+      "id": "width_desktop_value",
+      "label": "Width Value - Desktop",
+      "default": 0,
+      "visible_if": "{{ block.settings.width_desktop and block.settings.width_desktop_unit != 'custom' }}"
+    },
+    {
+      "type": "text",
+      "id": "width_desktop_custom",
+      "label": "Width Custom - Desktop",
+      "info": "Use this for custom values or calculations like calc(100% / 3).",
+      "visible_if": "{{ block.settings.width_desktop and block.settings.width_desktop_unit == 'custom' }}"
+    },
+    {
+      "type": "select",
+      "id": "width_desktop_unit",
+      "label": "Width Unit - Desktop",
+      "options": [
+        { "value": "px", "label": "Pixels (px)" },
+        { "value": "%", "label": "Percent (%)" },
+        { "value": "vw", "label": "Viewport Width (vw)" },
+        { "value": "custom", "label": "Custom" }
+      ],
+      "default": "px",
+      "visible_if": "{{ block.settings.width_desktop }}"
+    },
+    {
+      "type": "checkbox",
+      "id": "max_width_mobile",
+      "label": "Max Width - Mobile",
+      "default": false,
+      "visible_if": "{{ block.settings.enable_width_settings }}"
+    },
+    {
+      "type": "number",
+      "id": "max_width_mobile_value",
+      "label": "Max Width Value - Mobile",
+      "default": 0,
+      "visible_if": "{{ block.settings.max_width_mobile and block.settings.max_width_mobile_unit != 'custom' }}"
+    },
+    {
+      "type": "text",
+      "id": "max_width_mobile_custom",
+      "label": "Max Width Custom - Mobile",
+      "info": "Use this for custom values or calculations like calc(100% / 3).",
+      "visible_if": "{{ block.settings.max_width_mobile and block.settings.max_width_mobile_unit == 'custom' }}"
+    },
+    {
+      "type": "select",
+      "id": "max_width_mobile_unit",
+      "label": "Max Width Unit - Mobile",
+      "options": [
+        { "value": "px", "label": "Pixels (px)" },
+        { "value": "%", "label": "Percent (%)" },
+        { "value": "vw", "label": "Viewport Width (vw)" },
+        { "value": "custom", "label": "Custom" }
+      ],
+      "default": "px",
+      "visible_if": "{{ block.settings.max_width_mobile }}"
+    },
+    {
+      "type": "checkbox",
+      "id": "max_width_desktop",
+      "label": "Max Width - Desktop",
+      "default": false,
+      "visible_if": "{{ block.settings.enable_width_settings }}"
+    },
+    {
+      "type": "number",
+      "id": "max_width_desktop_value",
+      "label": "Max Width Value - Desktop",
+      "default": 0,
+      "visible_if": "{{ block.settings.max_width_desktop and block.settings.max_width_desktop_unit != 'custom' }}"
+    },
+    {
+      "type": "text",
+      "id": "max_width_desktop_custom",
+      "label": "Max Width Custom - Desktop",
+      "info": "Use this for custom values or calculations like calc(100% / 3).",
+      "visible_if": "{{ block.settings.max_width_desktop and block.settings.max_width_desktop_unit == 'custom' }}"
+    },
+    {
+      "type": "select",
+      "id": "max_width_desktop_unit",
+      "label": "Max Width Unit - Desktop",
+      "options": [
+        { "value": "px", "label": "Pixels (px)" },
+        { "value": "%", "label": "Percent (%)" },
+        { "value": "vw", "label": "Viewport Width (vw)" },
+        { "value": "custom", "label": "Custom" }
+      ],
+      "default": "px",
+      "visible_if": "{{ block.settings.max_width_desktop }}"
+    },
+    {
+      "type": "paragraph",
+      "content": "Padding Settings"
+    },
+    {
+      "type": "checkbox",
+      "id": "enable_padding_settings",
+      "label": "Enable Padding Settings",
+      "default": false
+    },
+    {
+      "type": "checkbox",
+      "id": "padding_x_mobile",
+      "label": "Padding X - Mobile",
+      "default": false,
+      "visible_if": "{{ block.settings.enable_padding_settings }}"
+    },
+    {
+      "type": "number",
+      "id": "padding_left_mobile",
+      "label": "Padding Left - Mobile",
+      "default": 0,
+      "visible_if": "{{ block.settings.padding_x_mobile }}"
+    },
+    {
+      "type": "number",
+      "id": "padding_right_mobile",
+      "label": "Padding Right - Mobile",
+      "default": 0,
+      "visible_if": "{{ block.settings.padding_x_mobile }}"
+    },
+    {
+      "type": "checkbox",
+      "id": "padding_y_mobile",
+      "label": "Padding Y - Mobile",
+      "default": false,
+      "visible_if": "{{ block.settings.enable_padding_settings }}"
+    },
+    {
+      "type": "number",
+      "id": "padding_top_mobile",
+      "label": "Padding Top - Mobile",
+      "default": 0,
+      "visible_if": "{{ block.settings.padding_y_mobile }}"
+    },
+    {
+      "type": "number",
+      "id": "padding_bottom_mobile",
+      "label": "Padding Bottom - Mobile",
+      "default": 0,
+      "visible_if": "{{ block.settings.padding_y_mobile }}"
+    },
+    {
+      "type": "checkbox",
+      "id": "padding_x_desktop",
+      "label": "Padding X - Desktop",
+      "default": false,
+      "visible_if": "{{ block.settings.enable_padding_settings }}"
+    },
+    {
+      "type": "number",
+      "id": "padding_left_desktop",
+      "label": "Padding Left - Desktop",
+      "default": 0,
+      "visible_if": "{{ block.settings.padding_x_desktop }}"
+    },
+    {
+      "type": "number",
+      "id": "padding_right_desktop",
+      "label": "Padding Right - Desktop",
+      "default": 0,
+      "visible_if": "{{ block.settings.padding_x_desktop }}"
+    },
+    {
+      "type": "checkbox",
+      "id": "padding_y_desktop",
+      "label": "Padding Y - Desktop",
+      "default": false,
+      "visible_if": "{{ block.settings.enable_padding_settings }}"
+    },
+    {
+      "type": "number",
+      "id": "padding_top_desktop",
+      "label": "Padding Top - Desktop",
+      "default": 0,
+      "visible_if": "{{ block.settings.padding_y_desktop }}"
+    },
+    {
+      "type": "number",
+      "id": "padding_bottom_desktop",
+      "label": "Padding Bottom - Desktop",
+      "default": 0,
+      "visible_if": "{{ block.settings.padding_y_desktop }}"
+    },
+    {
+      "type": "paragraph",
+      "content": "Margin Settings"
+    },
+    {
+      "type": "checkbox",
+      "id": "enable_margin_settings",
+      "label": "Enable Margin Settings",
+      "default": false
+    },
+    {
+      "type": "checkbox",
+      "id": "margin_x_mobile",
+      "label": "Margin X - Mobile",
+      "default": false,
+      "visible_if": "{{ block.settings.enable_margin_settings }}"
+    },
+    {
+      "type": "number",
+      "id": "margin_left_mobile",
+      "label": "Margin Left - Mobile",
+      "default": 0,
+      "visible_if": "{{ block.settings.margin_x_mobile }}"
+    },
+    {
+      "type": "number",
+      "id": "margin_right_mobile",
+      "label": "Margin Right - Mobile",
+      "default": 0,
+      "visible_if": "{{ block.settings.margin_x_mobile }}"
+    },
+    {
+      "type": "checkbox",
+      "id": "margin_y_mobile",
+      "label": "Margin Y - Mobile",
+      "default": false,
+      "visible_if": "{{ block.settings.enable_margin_settings }}"
+    },
+    {
+      "type": "number",
+      "id": "margin_top_mobile",
+      "label": "Margin Top - Mobile",
+      "default": 0,
+      "visible_if": "{{ block.settings.margin_y_mobile }}"
+    },
+    {
+      "type": "number",
+      "id": "margin_bottom_mobile",
+      "label": "Margin Bottom - Mobile",
+      "default": 0,
+      "visible_if": "{{ block.settings.margin_y_mobile }}"
+    },
+    {
+      "type": "checkbox",
+      "id": "margin_x_desktop",
+      "label": "Margin X - Desktop",
+      "default": false,
+      "visible_if": "{{ block.settings.enable_margin_settings }}"
+    },
+    {
+      "type": "number",
+      "id": "margin_left_desktop",
+      "label": "Margin Left - Desktop",
+      "default": 0,
+      "visible_if": "{{ block.settings.margin_x_desktop }}"
+    },
+    {
+      "type": "number",
+      "id": "margin_right_desktop",
+      "label": "Margin Right - Desktop",
+      "default": 0,
+      "visible_if": "{{ block.settings.margin_x_desktop }}"
+    },
+    {
+      "type": "checkbox",
+      "id": "margin_y_desktop",
+      "label": "Margin Y - Desktop",
+      "default": false,
+      "visible_if": "{{ block.settings.enable_margin_settings }}"
+    },
+    {
+      "type": "number",
+      "id": "margin_top_desktop",
+      "label": "Margin Top - Desktop",
+      "default": 0,
+      "visible_if": "{{ block.settings.margin_y_desktop }}"
+    },
+    {
+      "type": "number",
+      "id": "margin_bottom_desktop",
+      "label": "Margin Bottom - Desktop",
+      "default": 0,
+      "visible_if": "{{ block.settings.margin_y_desktop }}"
+    }
+  ],
+  "blocks": [],
+  "presets": [
+    {
+      "name": "Add To Cart"
+    }
+  ]
+}
+{% endschema %}

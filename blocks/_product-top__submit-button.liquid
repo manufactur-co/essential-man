@@ -12,7 +12,7 @@
 -%}
 
 {%- if current_variant.available -%}
-  {%- assign open_off_canvas = 'x-data x-on:click="$store[`offCanvasCart`].openOffcanvas(); $store[`offCanvasProductForm`].closeOffcanvas()"' -%}
+  {%- assign open_off_canvas = 'x-data x-on:click="$store[`offCanvasCart`].openOffcanvas(); $store[`offCanvasProductForm`]?.closeOffcanvas()"' -%}
 {%- else -%}
   {%- assign open_off_canvas = '' -%}
 {%- endif -%}
