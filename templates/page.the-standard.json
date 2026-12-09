@@ -1126,7 +1126,7 @@
               "settings": {
                 "title": "THE DARK HAIR TEST",
                 "icon": "shopify://shop_images/Brand-3.svg",
-                "description": "BLACK HAIR, DAYLIGHT.\n<br>IF THE POWDER SHOWS, IT FAILS.\n<br><br><br>",
+                "description": "BLACK HAIR, DAYLIGHT.\n<br>IF THE POWDER SHOWS, IT FAILS.\n<br><br>",
                 "aspect_ratio_mobile": "3/4",
                 "aspect_ratio_mobile_custom": "",
                 "aspect_ratio_desktop": "custom",
@@ -1174,7 +1174,7 @@
               "settings": {
                 "title": "THE 3 PM TEST",
                 "icon": "shopify://shop_images/Brand_c128cf4d-4787-47e9-81ff-df4c4b622666.svg",
-                "description": "STYLED AT 8 AM, CHECKED AT 3 PM. SAME SHAPE, AND IT RESHAPES WHEN YOU RUN YOUR HANDS THROUGH IT.",
+                "description": "STYLED AT 8 AM, CHECKED AT 3 PM.<br>SAME SHAPE, AND IT RESHAPES WHEN YOU RUN YOUR HANDS THROUGH IT.",
                 "aspect_ratio_mobile": "3/4",
                 "aspect_ratio_mobile_custom": "",
                 "aspect_ratio_desktop": "custom",
@@ -1222,7 +1222,7 @@
               "settings": {
                 "title": "THE WASH TEST",
                 "icon": "shopify://shop_images/Brand_9dadedcf-6010-4ed9-ac39-b6b89d7d4088.svg",
-                "description": "ONE SHAMPOO.<br>NOTHING LEFT BEHIND.\n<br><br><br>",
+                "description": "ONE SHAMPOO.<br>NOTHING LEFT BEHIND.\n<br><br>",
                 "aspect_ratio_mobile": "3/4",
                 "aspect_ratio_mobile_custom": "",
                 "aspect_ratio_desktop": "custom",
