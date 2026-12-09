@@ -187,7 +187,7 @@
                         "width_desktop_custom": "",
                         "width_desktop_unit": "px",
                         "max_width_mobile": true,
-                        "max_width_mobile_value": 160,
+                        "max_width_mobile_value": 180,
                         "max_width_mobile_custom": "",
                         "max_width_mobile_unit": "px",
                         "max_width_desktop": true,
