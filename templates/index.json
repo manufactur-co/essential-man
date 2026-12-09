@@ -95,11 +95,11 @@
                     "margin_bottom_desktop": 0
                   },
                   "blocks": {
-                    "section_content_text_qKxLbt": {
+                    "section_content_text_W8ejzc": {
                       "type": "_section-content__text",
                       "settings": {
                         "text": "<p><strong>BUILT TO WEAR.</strong></p>",
-                        "disable_animation": true,
+                        "disable_animation": false,
                         "text_style": "xsmall",
                         "font_family": "",
                         "enable_font_settings": false,
@@ -142,7 +142,7 @@
                         "padding_x_desktop": false,
                         "padding_left_desktop": 0,
                         "padding_right_desktop": 0,
-                        "padding_y_desktop": true,
+                        "padding_y_desktop": false,
                         "padding_top_desktop": 0,
                         "padding_bottom_desktop": 0,
                         "enable_margin_settings": true,
@@ -151,7 +151,7 @@
                         "margin_right_mobile": 0,
                         "margin_y_mobile": true,
                         "margin_top_mobile": 0,
-                        "margin_bottom_mobile": 20,
+                        "margin_bottom_mobile": 30,
                         "margin_x_desktop": false,
                         "margin_left_desktop": 0,
                         "margin_right_desktop": 0,
@@ -454,7 +454,7 @@
                     }
                   },
                   "block_order": [
-                    "section_content_text_qKxLbt",
+                    "section_content_text_W8ejzc",
                     "section_content_title_HeroEm",
                     "section_content_small_HeroEm",
                     "section_content_btnset_HeroEm"
