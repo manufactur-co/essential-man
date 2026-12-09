@@ -543,7 +543,7 @@
             "section_text_K9xPmQ": {
               "type": "_section-content__text",
               "settings": {
-                "text": "<p>Most powders are made for the first five minutes.[br]Ours is made for the whole day.</p>",
+                "text": "<p>Most powders are made for the first five minutes. Ours is made for the whole day.</p>",
                 "disable_animation": false,
                 "text_style": "regular",
                 "font_family": "",
@@ -569,8 +569,8 @@
                 "width_desktop_value": 0,
                 "width_desktop_custom": "",
                 "width_desktop_unit": "px",
-                "max_width_mobile": false,
-                "max_width_mobile_value": 0,
+                "max_width_mobile": true,
+                "max_width_mobile_value": 385,
                 "max_width_mobile_custom": "",
                 "max_width_mobile_unit": "px",
                 "max_width_desktop": false,
