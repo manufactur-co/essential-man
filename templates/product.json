@@ -3025,6 +3025,7 @@
           "blocks": {
             "section_content_icon_b6YkwG": {
               "type": "_section-content__icon",
+              "disabled": true,
               "settings": {
                 "icon": "shopify://shop_images/Utility.svg",
                 "file_lottie_url": "",
@@ -3131,7 +3132,7 @@
             "section_content_title_7Qp4my": {
               "type": "_section-content__title",
               "settings": {
-                "heading": "From the men using it everyday.",
+                "heading": "SEE IT ON[br]REAL HAIR.",
                 "disable_animation": true,
                 "enable_nobr": false,
                 "header_style": "h1",
