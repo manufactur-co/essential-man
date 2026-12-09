@@ -2340,12 +2340,12 @@
             "body_ingrd_Ds6pRu": {
               "type": "_section-content__text",
               "settings": {
-                "text": "<p>EVERY INGREDIENT IS PUBLISHED IN FULL. NO HIDDEN BLENDS, NO PARTIAL DISCLOSURES, NO LANGUAGE DESIGNED TO OBSCURE WHAT IS IN THE PRODUCT.</p><p>TRANSPARENCY IS THE FLOOR.</p>",
+                "text": "<p>Silica Silylate, Oryza Sativa (Rice) Starch, Maranta Arundinacea Root Powder, Silica, Sodium Stearoyl Glutamate.</p><p>EACH ONE IS CHOSEN FOR ITS GRADE, WHEREVER IN THE WORLD IT IS MADE. MADE IN USA WITH GLOBALLY SOURCED COMPONENTS.</p>",
                 "disable_animation": false,
                 "text_style": "regular",
                 "font_family": "custom-font-name-2",
                 "enable_font_settings": true,
-                "font_case": "",
+                "font_case": "uppercase",
                 "font_size_mobile": 0,
                 "line_height_mobile": 0,
                 "letter_spacing_mobile": 0,
@@ -2406,7 +2406,7 @@
             "cta_ingrd_Et7qSv": {
               "type": "_section-content__text",
               "settings": {
-                "text": "<p><strong>SEE THE FULL INGREDIENT LIST FOR </strong><a href=\"/products/texture-powder#ingredients\" title=\"/products/texture-powder#ingredients\"><strong>TEXTURE POWDER</strong></a><strong>.</strong></p>",
+                "text": "<p>SEE WHAT EACH ONE DOES <a href=\"/products/texture-powder#ingredients\" title=\"/products/texture-powder#ingredients\"><strong>TEXTURE POWDER</strong></a><strong>.</strong></p>",
                 "disable_animation": false,
                 "text_style": "bold",
                 "font_family": "custom-font-name-1",
@@ -2590,7 +2590,7 @@
             "heading_ingrd_Cr5oQt": {
               "type": "_section-content__title",
               "settings": {
-                "heading": "Everything in the formula. No omissions.",
+                "heading": "FIVE INGREDIENTS. THAT IS THE WHOLE LIST.",
                 "disable_animation": false,
                 "enable_nobr": false,
                 "header_style": "h2",
