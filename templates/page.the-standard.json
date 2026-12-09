@@ -2406,7 +2406,7 @@
             "cta_ingrd_Et7qSv": {
               "type": "_section-content__text",
               "settings": {
-                "text": "<p>SEE WHAT EACH ONE DOES <a href=\"/products/texture-powder#ingredients\" title=\"/products/texture-powder#ingredients\"><strong>TEXTURE POWDER</strong></a><strong>.</strong></p>",
+                "text": "<p>SEE WHAT EACH ONE DOES.</p>",
                 "disable_animation": false,
                 "text_style": "bold",
                 "font_family": "custom-font-name-1",
