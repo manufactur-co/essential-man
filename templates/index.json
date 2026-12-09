@@ -3457,6 +3457,7 @@
           "blocks": {}
         }
       },
+      "disabled": true,
       "settings": {
         "container_width": "full",
         "max_width": 0,
@@ -3740,7 +3741,7 @@
                       "type": "_section-content__text",
                       "name": "Section Text",
                       "settings": {
-                        "text": "<p>Five ingredients, each chosen for its grade. Made in USA with globally sourced components.</p>",
+                        "text": "<p>Five ingredients, each chosen for its grade.[br]Made in USA with globally sourced components.</p>",
                         "disable_animation": false,
                         "text_style": "regular",
                         "font_family": "",
