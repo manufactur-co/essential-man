@@ -146,6 +146,11 @@
           cart_change_url: '{{ routes.cart_change_url }}',
           cart_update_url: '{{ routes.cart_update_url }}'
         };
+
+        window.packProperty = {
+          name: {{ settings.pack_property_name | strip | json }},
+          value: {{ settings.pack_property_value | default: "[quantity]-pack" | json }}
+        };
   
         window.cartStrings = {
           error: `{{ 'sections.cart.cart_error' | t }}`,

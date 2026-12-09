@@ -1,3 +1,7 @@
+{%- assign product_form_id = "featured-product-top-form-" | append: section.id -%}
+{%- assign property_name = settings.pack_property_name | strip -%}
+{%- assign property_value = settings.pack_property_value | default: "[quantity]-pack" -%}
+
 {%- render "settings__block-layout-controls" -%}
 
 <div
@@ -25,6 +29,24 @@
       {%- endif %}>
       {%- content_for "blocks" -%}
     </div>
+
+    {%- if property_name != blank -%}
+      {%- comment -%}
+        Sends the selected pack's line item property (e.g. Pack: 2-pack)
+        with the Add To Cart form (_mfr-core__featured-product-top__add-to-cart),
+        which lives in a sibling block. The property is set in Theme
+        settings > Cart, and mfr-cart.js keeps it in step with the line
+        quantity.
+      {%- endcomment -%}
+      <input
+        class="featured-product-top__pack-selector__property"
+        type="hidden"
+        name="properties[{{ property_name | escape }}]"
+        value="{{ property_value | replace: '[quantity]', '1' | escape }}"
+        form="{{ product_form_id }}"
+        data-property-value="{{ property_value | escape }}"
+        :value='$el.dataset.propertyValue.replaceAll("[quantity]", quantity)'>
+    {%- endif -%}
 
   </div>
 </div>

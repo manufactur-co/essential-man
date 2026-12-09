@@ -1,4 +1,6 @@
 {%- assign product_form_id = "product-form-" | append: product.id -%}
+{%- assign property_name = settings.pack_property_name | strip -%}
+{%- assign property_value = settings.pack_property_value | default: "[quantity]-pack" -%}
 
 {%- render "settings__block-layout-controls" -%}
 
@@ -31,8 +33,11 @@
       </div>
 
       {%- comment -%}
-        Sends the selected pack's quantity with the Add To Cart form
+        Sends the selected pack's quantity and pack line item property
+        (e.g. Pack: 2-pack) with the Add To Cart form
         (_product-top__submit-button), which lives in a sibling block.
+        The property is set in Theme settings > Cart, and mfr-cart.js
+        keeps it in step with the line quantity.
       {%- endcomment -%}
       <input
         class="product-top__pack-selector__quantity"
@@ -41,6 +46,17 @@
         value="1"
         form="{{ product_form_id }}"
         :value='currentQuantity'>
+
+      {%- if property_name != blank -%}
+        <input
+          class="product-top__pack-selector__property"
+          type="hidden"
+          name="properties[{{ property_name | escape }}]"
+          value="{{ property_value | replace: '[quantity]', '1' | escape }}"
+          form="{{ product_form_id }}"
+          data-property-value="{{ property_value | escape }}"
+          :value='$el.dataset.propertyValue.replaceAll("[quantity]", currentQuantity)'>
+      {%- endif -%}
 
     </div>
   </div>

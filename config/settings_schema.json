@@ -2574,6 +2574,28 @@
         "id": "cart_notes_enabled",
         "label": "Enable cart notes",
         "default": true
+      },
+      {
+        "type": "header",
+        "content": "Pack Property"
+      },
+      {
+        "type": "paragraph",
+        "content": "Line item property added with the Pack Selector cards (product page and Featured Product: Top). It follows the line quantity in the cart, e.g. 2 bottles = 2-pack, 7 bottles = 7-pack."
+      },
+      {
+        "type": "text",
+        "id": "pack_property_name",
+        "label": "Property Name",
+        "default": "Pack",
+        "info": "Start with _ (e.g. _Pack) to hide it at checkout; it still shows on the order. Leave empty to turn off."
+      },
+      {
+        "type": "text",
+        "id": "pack_property_value",
+        "label": "Property Value",
+        "default": "[quantity]-pack",
+        "info": "[quantity] is replaced with the line quantity."
       }
     ]
   }
