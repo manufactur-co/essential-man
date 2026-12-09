@@ -142,7 +142,7 @@
                         "padding_x_desktop": false,
                         "padding_left_desktop": 0,
                         "padding_right_desktop": 0,
-                        "padding_y_desktop": false,
+                        "padding_y_desktop": true,
                         "padding_top_desktop": 0,
                         "padding_bottom_desktop": 0,
                         "enable_margin_settings": true,
