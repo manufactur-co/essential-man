@@ -543,7 +543,7 @@
             "section_text_K9xPmQ": {
               "type": "_section-content__text",
               "settings": {
-                "text": "<p>Most powders are made for the first five minutes. &lt;br/&gt;Ours is made for the whole day.</p>",
+                "text": "<p>Most powders are made for the first five minutes.[br]Ours is made for the whole day.</p>",
                 "disable_animation": false,
                 "text_style": "regular",
                 "font_family": "",
@@ -609,8 +609,8 @@
             "section_btn_K9xPmQ": {
               "type": "_section-content__button",
               "settings": {
-                "button_label": "See The Standard",
-                "button_link": "shopify://pages/the-standard",
+                "button_label": "See how it wears",
+                "button_link": "shopify://products/texture-powder",
                 "color_theme": "underlined-cta",
                 "btn_max_width_mobile": 0,
                 "btn_unit_mobile": "px",
