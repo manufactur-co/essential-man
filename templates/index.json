@@ -3191,6 +3191,7 @@
           "blocks": {
             "icon_Qs8tRv": {
               "type": "_section-content__icon",
+              "disabled": true,
               "settings": {
                 "icon": "shopify://shop_images/Utility.svg",
                 "file_lottie_url": "",
@@ -3297,7 +3298,7 @@
             "title_Qs8tRv": {
               "type": "_section-content__title",
               "settings": {
-                "heading": "From the men using it everyday.",
+                "heading": "SEE IT ON[br]REAL HAIR.",
                 "disable_animation": false,
                 "enable_nobr": false,
                 "header_style": "h1",
@@ -3456,7 +3457,6 @@
           "blocks": {}
         }
       },
-      "disabled": true,
       "settings": {
         "container_width": "full",
         "max_width": 0,
