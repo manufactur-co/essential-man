@@ -393,7 +393,7 @@
                         "btn2_HeroEm": {
                           "type": "_section-content__button",
                           "settings": {
-                            "button_label": "See[br]what's in it",
+                            "button_label": "See what's in it",
                             "button_link": "shopify://pages/the-standard",
                             "color_theme": "primary",
                             "btn_max_width_mobile": 0,
