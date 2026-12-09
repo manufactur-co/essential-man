@@ -587,7 +587,7 @@
               "name": "Spacer",
               "settings": {
                 "height_mobile": 30,
-                "height_desktop": 60,
+                "height_desktop": 80,
                 "enable_width_settings": false,
                 "width_mobile": false,
                 "width_mobile_value": 0,
