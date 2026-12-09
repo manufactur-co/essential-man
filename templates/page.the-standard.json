@@ -169,7 +169,7 @@
                     "title_headline_standard_Nv7rYq": {
                       "type": "_section-content__title",
                       "settings": {
-                        "heading": "YOU NOTICED. SO DID WE",
+                        "heading": "NINE VERSIONS. EIGHT WE WOULD NOT PUT OUR NAME ON.",
                         "disable_animation": false,
                         "enable_nobr": false,
                         "header_style": "h3",
@@ -191,7 +191,7 @@
                         "max_width_mobile_custom": "",
                         "max_width_mobile_unit": "px",
                         "max_width_desktop": true,
-                        "max_width_desktop_value": 200,
+                        "max_width_desktop_value": 400,
                         "max_width_desktop_custom": "",
                         "max_width_desktop_unit": "px",
                         "enable_padding_settings": false,
