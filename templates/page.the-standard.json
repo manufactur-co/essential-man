@@ -1126,7 +1126,7 @@
               "settings": {
                 "title": "THE DARK HAIR TEST",
                 "icon": "shopify://shop_images/Brand-3.svg",
-                "description": "BLACK HAIR, DAYLIGHT.\n<br>]IF THE POWDER SHOWS, IT FAILS.",
+                "description": "BLACK HAIR, DAYLIGHT.\n<br>IF THE POWDER SHOWS, IT FAILS.\n<br>",
                 "aspect_ratio_mobile": "3/4",
                 "aspect_ratio_mobile_custom": "",
                 "aspect_ratio_desktop": "custom",
