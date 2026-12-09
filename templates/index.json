@@ -1344,9 +1344,9 @@
             "card_1_Xp7vKa": {
               "type": "_text-icon-card-grid__card",
               "settings": {
-                "title": "Performance First",
+                "title": "FORMULATED CLEAN",
                 "icon": "shopify://shop_images/Brand-1.svg",
-                "description": "Every ingredient earns its place through performance.",
+                "description": "Five ingredients, each with a job.<br>",
                 "aspect_ratio_mobile": "3/4",
                 "aspect_ratio_mobile_custom": "",
                 "aspect_ratio_desktop": "custom",
@@ -1392,9 +1392,9 @@
             "card_2_Xp7vKa": {
               "type": "_text-icon-card-grid__card",
               "settings": {
-                "title": "Endocrine Conscious",
+                "title": "FRAGRANCE FREE",
                 "icon": "shopify://shop_images/Brand-2.svg",
-                "description": "No parabens, no sulfates, no synthetic fragrance, no disruption.",
+                "description": "Pairs perfectly with your favorite scent.<br>",
                 "aspect_ratio_mobile": "3/4",
                 "aspect_ratio_mobile_custom": "",
                 "aspect_ratio_desktop": "custom",
@@ -1440,9 +1440,9 @@
             "card_3_Xp7vKa": {
               "type": "_text-icon-card-grid__card",
               "settings": {
-                "title": "No Buildup",
+                "title": "THE FORMULATION STANDARD",
                 "icon": "shopify://shop_images/Brand-3.svg",
-                "description": "Works all day. Washes out clean.",
+                "description": "No endocrine disruptors. No synthetic styling polymers. No parabens, phthalates, aerosols, talc, or artificial dyes.",
                 "aspect_ratio_mobile": "3/4",
                 "aspect_ratio_mobile_custom": "",
                 "aspect_ratio_desktop": "custom",
@@ -1488,9 +1488,9 @@
             "card_4_Xp7vKa": {
               "type": "_text-icon-card-grid__card",
               "settings": {
-                "title": "Made in the USA",
+                "title": "4 G IN EVERY BOTTLE",
                 "icon": "shopify://shop_images/Brand.svg",
-                "description": "Made in America. Where the standards are held.",
+                "description": "Most guys get 2 to 3 months.<br><br>",
                 "aspect_ratio_mobile": "3/4",
                 "aspect_ratio_mobile_custom": "",
                 "aspect_ratio_desktop": "custom",
