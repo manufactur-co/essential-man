@@ -1346,7 +1346,7 @@
               "settings": {
                 "title": "FORMULATED CLEAN",
                 "icon": "shopify://shop_images/Brand-1.svg",
-                "description": "Five ingredients, each with a job.<br>",
+                "description": "Five ingredients, each with a job.<br><br>",
                 "aspect_ratio_mobile": "3/4",
                 "aspect_ratio_mobile_custom": "",
                 "aspect_ratio_desktop": "custom",
@@ -1394,7 +1394,7 @@
               "settings": {
                 "title": "FRAGRANCE FREE",
                 "icon": "shopify://shop_images/Brand-2.svg",
-                "description": "Pairs perfectly with your favorite scent.<br>",
+                "description": "Pairs perfectly with your favorite scent.<br><br>",
                 "aspect_ratio_mobile": "3/4",
                 "aspect_ratio_mobile_custom": "",
                 "aspect_ratio_desktop": "custom",
