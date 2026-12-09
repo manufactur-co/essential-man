@@ -905,7 +905,7 @@
             "section_content_title_M9TgeC": {
               "type": "_section-content__title",
               "settings": {
-                "heading": "Every ingredient earns its place.",
+                "heading": "EVERY VERSION FACED THE SAME FOUR TESTS.",
                 "disable_animation": false,
                 "enable_nobr": false,
                 "header_style": "h1",
@@ -963,7 +963,7 @@
               "type": "_section-content__text",
               "name": "Section Text",
               "settings": {
-                "text": "<p>Performance is the only reason an ingredient enters an essential man formula</p>",
+                "text": "<p>WE ONLY CLAIM WHAT PASSES.</p>",
                 "disable_animation": false,
                 "text_style": "regular",
                 "font_family": "",
@@ -1076,9 +1076,9 @@
             "text_icon_card_grid_card_jR4baV": {
               "type": "_text-icon-card-grid__card",
               "settings": {
-                "title": "Function first",
+                "title": "THE STYLE TEST",
                 "icon": "shopify://shop_images/Brand-1.svg",
-                "description": "If an ingredient does not perform, it does not belong.",
+                "description": "LIFT AT THE ROOT. VOLUME THROUGH THE TOP. TEXTURE YOU CAN SEE. ON A TEXTURED CROP, A FRINGE, A QUIFF, A TAPER WITH LENGTH ON TOP, AND CURLS",
                 "aspect_ratio_mobile": "3/4",
                 "aspect_ratio_mobile_custom": "",
                 "aspect_ratio_desktop": "custom",
@@ -1124,9 +1124,9 @@
             "text_icon_card_grid_card_fx8nCL": {
               "type": "_text-icon-card-grid__card",
               "settings": {
-                "title": "Endocrine Conscious",
+                "title": "THE DARK HAIR TEST",
                 "icon": "shopify://shop_images/Brand-3.svg",
-                "description": "No parabens, no sulfates in styling, no synthetic fragrance, no ingredients with known or suspected endocrine disruption.",
+                "description": "BLACK HAIR, DAYLIGHT.\n[br]IF THE POWDER SHOWS, IT FAILS.",
                 "aspect_ratio_mobile": "3/4",
                 "aspect_ratio_mobile_custom": "",
                 "aspect_ratio_desktop": "custom",
@@ -1172,9 +1172,9 @@
             "text_icon_card_grid_card_Mfm3HW": {
               "type": "_text-icon-card-grid__card",
               "settings": {
-                "title": "No Unnecessary Additives",
+                "title": "THE 3 PM TEST",
                 "icon": "shopify://shop_images/Brand_c128cf4d-4787-47e9-81ff-df4c4b622666.svg",
-                "description": "If an ingredient doesn't make the formula work better, it doesn't make the formula.",
+                "description": "STYLED AT 8 AM, CHECKED AT 3 PM. SAME SHAPE, AND IT RESHAPES WHEN YOU RUN YOUR HANDS THROUGH IT.",
                 "aspect_ratio_mobile": "3/4",
                 "aspect_ratio_mobile_custom": "",
                 "aspect_ratio_desktop": "custom",
@@ -1220,9 +1220,9 @@
             "text_icon_card_grid_card_ztLyKj": {
               "type": "_text-icon-card-grid__card",
               "settings": {
-                "title": "Rigorously Sourced",
+                "title": "THE WASH TEST",
                 "icon": "shopify://shop_images/Brand_9dadedcf-6010-4ed9-ac39-b6b89d7d4088.svg",
-                "description": "Every raw material meets the same standard as the finished product.",
+                "description": "ONE SHAMPOO. [br]NOTHING LEFT BEHIND.",
                 "aspect_ratio_mobile": "3/4",
                 "aspect_ratio_mobile_custom": "",
                 "aspect_ratio_desktop": "custom",
