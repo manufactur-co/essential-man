@@ -3526,7 +3526,7 @@
               "type": "_section-content__text",
               "name": "Section Text",
               "settings": {
-                "text": "<p>THREE STEPS. THAT'S IT.</p>",
+                "text": "<p>THREE STEPS.</p>",
                 "disable_animation": false,
                 "text_style": "regular",
                 "font_family": "",
