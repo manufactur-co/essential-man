@@ -1126,7 +1126,7 @@
               "settings": {
                 "title": "THE DARK HAIR TEST",
                 "icon": "shopify://shop_images/Brand-3.svg",
-                "description": "BLACK HAIR, DAYLIGHT.\n<br>IF THE POWDER SHOWS, IT FAILS.\n<br>",
+                "description": "BLACK HAIR, DAYLIGHT.\n<br>IF THE POWDER SHOWS, IT FAILS.\n<br><br><br>",
                 "aspect_ratio_mobile": "3/4",
                 "aspect_ratio_mobile_custom": "",
                 "aspect_ratio_desktop": "custom",
@@ -1222,7 +1222,7 @@
               "settings": {
                 "title": "THE WASH TEST",
                 "icon": "shopify://shop_images/Brand_9dadedcf-6010-4ed9-ac39-b6b89d7d4088.svg",
-                "description": "ONE SHAMPOO.<br>NOTHING LEFT BEHIND.",
+                "description": "ONE SHAMPOO.<br>NOTHING LEFT BEHIND.\n<br><br><br>",
                 "aspect_ratio_mobile": "3/4",
                 "aspect_ratio_mobile_custom": "",
                 "aspect_ratio_desktop": "custom",
