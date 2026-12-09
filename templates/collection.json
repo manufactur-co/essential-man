@@ -356,7 +356,7 @@
                     "section_content_title_VKEKET": {
                       "type": "_section-content__title",
                       "settings": {
-                        "heading": "See what the formula is built on",
+                        "heading": "SEE WHAT'S IN IT.",
                         "disable_animation": false,
                         "enable_nobr": false,
                         "header_style": "h2",
@@ -414,7 +414,7 @@
                       "type": "_section-content__text",
                       "name": "Section Text",
                       "settings": {
-                        "text": "<p>Every formula starts and ends with one discipline. Every ingredient earns its place, or it doesn't belong.</p>",
+                        "text": "<p>Five ingredients, each chosen for its grade. Made in USA with globally sourced components.</p>",
                         "disable_animation": false,
                         "text_style": "regular",
                         "font_family": "",
