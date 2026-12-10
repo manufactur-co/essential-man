@@ -1,9 +1,16 @@
 {% render 'renderer__color-scheme', name: "section", color_scheme: block.settings.color_scheme_progress_bar, selector: ".price-progress-bar" %}
 
-{% if block.settings.price != 0 and block.settings.price != blank %}
-	{% assign priceSetting = block.settings.price | times: '100' %}
+{%- assign goal_type = block.settings.goal_type | default: "price" -%}
 
+{%- if goal_type == "quantity" -%}
+	{%- assign required_total = block.settings.quantity | default: 0 -%}
+{%- else -%}
+	{%- assign required_total = block.settings.price | times: '100' -%}
+{%- endif -%}
+
+{% if required_total > 0 %}
 	<div class="price-progress-bar w-full [background:var(--soft-stone,#d5d1c8)] px-[20px] py-[16px] flex flex-col gap-[8px]" x-data="{
+		goalType: '{{ goal_type }}',
 		includeSubscription: true,
 		productIds: [],
     collectionHandle: '{{ block.settings.collection.handle }}',
@@ -18,6 +25,8 @@
 		},
 
 		init() {
+			this.trackPriceProgressRemaining()
+
 			this.$watch('$store.cart.cartData.items', async data => {
         this.items = $store.cart.cartData.items;
 				if (data !== null && data !== undefined) {
@@ -37,20 +46,20 @@
 		},
 
 		async trackPriceProgress() {
-			let itemPrice = 0, total = 0
+			let itemAmount = 0, total = 0
 
       await this.populateProductId();
 
 			this.items.forEach((item, index) => {
+				itemAmount = this.goalType === 'quantity' ? item.quantity : item.quantity * item.price
+
 				if (this.includeSubscription) {
 					if (this.productIds.includes(item.product_id)) {
-						itemPrice = item.quantity * item.price
-						total += itemPrice
+						total += itemAmount
 					}
 				} else {
 					if (typeof item.selling_plan_allocation === 'undefined' && (this.productIds.includes(item.product_id) || this.isAllProducts)) {
-						itemPrice = item.quantity * item.price
-						total += itemPrice
+						total += itemAmount
 					}
 				}
 			})
@@ -62,11 +71,13 @@
 		},
 
 		trackPriceProgressPercentage() {
-			this.state.percentage = `${(this.runningTotal / this.requiredTotal) * 100}%`
+			this.state.percentage = `${Math.min((this.runningTotal / this.requiredTotal) * 100, 100)}%`
 		},
 
 		trackPriceProgressRemaining() {
-			this.state.remaining = (this.requiredTotal - this.runningTotal) / 100
+			const remaining = this.requiredTotal - this.runningTotal
+
+			this.state.remaining = this.goalType === 'quantity' ? remaining : remaining / 100
 		},
 
     async fetchAllProducts(collectionHandle) {
@@ -108,11 +119,25 @@
 			</div>
 
 			<div class="price-progress-bar__label-fail" x-show="!state.success">
-				{%- capture price_element -%}
-					<span class="quantity-progress-bar__quantity" x-text="state.remaining"></span>
-				{%- endcapture -%}
+				{%- if goal_type == "quantity" -%}
+					{%- capture quantity_element -%}
+						<span class="price-progress-bar__quantity" x-text="state.remaining"></span>
+					{%- endcapture -%}
 
-				{{ block.settings.condition_label | replace: "[price]", price_element }}
+					{%- capture items_element -%}
+						<span class="price-progress-bar__items" x-text="state.remaining === 1 ? 'item' : 'items'"></span>
+					{%- endcapture -%}
+
+					{{ block.settings.quantity_condition_label
+						| replace: "[quantity]", quantity_element
+						| replace: "[items]", items_element }}
+				{%- else -%}
+					{%- capture price_element -%}
+						<span class="quantity-progress-bar__quantity" x-text="state.remaining"></span>
+					{%- endcapture -%}
+
+					{{ block.settings.condition_label | replace: "[price]", price_element }}
+				{%- endif -%}
 			</div>
 		</div>
 
@@ -129,7 +154,7 @@
 				{%- endfor -%}
 			]
 
-			window.priceProgressBar.requiredTotal = Number({{- priceSetting -}})
+			window.priceProgressBar.requiredTotal = Number({{- required_total -}})
 		</script>
 	</div>
 {% endif %}

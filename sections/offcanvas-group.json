@@ -353,9 +353,12 @@
         "price_progress_bar_EepTtF": {
           "type": "price_progress_bar",
           "settings": {
+            "goal_type": "quantity",
             "collection": "all",
             "price": "45",
             "condition_label": "<p>You are $[price] away from free shipping</p>",
+            "quantity": 2,
+            "quantity_condition_label": "<p>Add [quantity] more [items] for free shipping</p>",
             "success_message": "<p>You have free shipping!</p>",
             "track_color": "#141723",
             "track_bg_color": "#a0a1a6",

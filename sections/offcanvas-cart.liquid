@@ -192,10 +192,29 @@
         "limit": 1,
         "settings": [
           {
+            "type": "header",
+            "content": "Goal"
+          },
+          {
+            "type": "select",
+            "id": "goal_type",
+            "label": "Goal Type",
+            "options": [
+              { "value": "price", "label": "Order total" },
+              { "value": "quantity", "label": "Item count" }
+            ],
+            "default": "price",
+            "info": "Order total uses the Order Total Goal settings. Item count uses the Item Count Goal settings."
+          },
+          {
             "type": "collection",
             "id": "collection",
             "label": "Collection",
             "info": "Products inside the collection will only be counted"
+          },
+          {
+            "type": "header",
+            "content": "Order Total Goal"
           },
           {
             "type": "text",
@@ -205,15 +224,33 @@
             "info": "Enter a number value only, ie: 50 or 49.99"
           },
           {
-            "type": "header",
-            "content": "Progress Messages"
-          },
-          {
             "type": "richtext",
             "id": "condition_label",
             "label": "Condition Label",
             "default": "<p>Spend <strong>$[price]</strong> to get free shipping!</p>",
             "info": "The text that will be displayed to inform user that the condition has not been met. Use [price] to show remaining amount needed to reach the goal"
+          },
+          {
+            "type": "header",
+            "content": "Item Count Goal"
+          },
+          {
+            "type": "number",
+            "id": "quantity",
+            "label": "Item Count",
+            "default": 2,
+            "info": "Free shipping when the cart has at least this many items. Must match the minimum quantity on the free shipping discount in Shopify admin."
+          },
+          {
+            "type": "richtext",
+            "id": "quantity_condition_label",
+            "label": "Condition Label",
+            "default": "<p>Add [quantity] more [items] for free shipping</p>",
+            "info": "Shown until the item count is reached. Use [quantity] for items remaining and [items] for item/items."
+          },
+          {
+            "type": "header",
+            "content": "Progress Messages"
           },
           {
             "type": "richtext",

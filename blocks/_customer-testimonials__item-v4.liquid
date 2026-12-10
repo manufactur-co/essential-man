@@ -49,9 +49,9 @@
             <p>{{ product.title }}</p>
           </div>
         {%- endif -%}
-        <div class="customer-testimonials__entry-v4-stars w-[68px] [&>svg]:w-full">
+        {% comment %} <div class="customer-testimonials__entry-v4-stars w-[68px] [&>svg]:w-full">
           {%- render 'icon__stars', count: star_rating -%}
-        </div>
+        </div> {% endcomment %}
       </div>
 
       {%- if product != blank -%}

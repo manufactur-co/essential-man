@@ -2,7 +2,7 @@
 <div class="footer__copyright" {{ block.shopify_attributes }} style="opacity: {{ block.settings.opacity | divided_by: 100.0 }};">
   <div class="footer__copyright__inner">
     <div class="footer__copyright__text text-[10px] uppercase tracking-[1px] [color:var(--section-text)] font-bold">
-      <p>© {{ shop.name }}&nbsp;&nbsp;&nbsp;Site by <a href="https://manufactur.co/" target="_blank" rel="noopener">Manufactur</a></p>
+      <p>© {{ block.settings.copyright_text | default: shop.name }}&nbsp;&nbsp;&nbsp;Site by <a href="https://manufactur.co/" target="_blank" rel="noopener">Manufactur</a></p>
     </div>
   </div>
 </div>
@@ -15,6 +15,12 @@
       {
         "type": "header",
         "content": "Opacity Settings"
+      },
+      {
+        "type": "text",
+        "id": "copyright_text",
+        "label": "Text",
+        "default": "I AM ESSENTIAL MAN™"
       },
       {
         "type": "range",

@@ -1351,6 +1351,7 @@
               "type": "_footer__copyright",
               "name": "Copyright",
               "settings": {
+                "copyright_text": "I AM ESSENTIAL MAN™",
                 "opacity": 30,
                 "enable_width_settings": false,
                 "width_mobile": false,
