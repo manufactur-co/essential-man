@@ -1373,6 +1373,9 @@
   .gap-y-\[8px\] {
     row-gap: 8px;
   }
+  .self-center {
+    align-self: center;
+  }
   .self-start {
     align-self: flex-start;
   }
@@ -2633,6 +2636,9 @@
   .placeholder-current::placeholder {
     color: currentcolor;
   }
+  .\[opacity\:0\] {
+    opacity: 0;
+  }
   .opacity-0 {
     opacity: 0%;
   }
@@ -2730,6 +2736,11 @@
     transition-timing-function: var(--tw-ease, var(--default-transition-timing-function));
     transition-duration: var(--tw-duration, var(--default-transition-duration));
   }
+  .transition-opacity {
+    transition-property: opacity;
+    transition-timing-function: var(--tw-ease, var(--default-transition-timing-function));
+    transition-duration: var(--tw-duration, var(--default-transition-duration));
+  }
   .transition-transform {
     transition-property: transform, translate, scale, rotate;
     transition-timing-function: var(--tw-ease, var(--default-transition-timing-function));
@@ -2746,6 +2757,10 @@
   .duration-300 {
     --tw-duration: 300ms;
     transition-duration: 300ms;
+  }
+  .duration-500 {
+    --tw-duration: 500ms;
+    transition-duration: 500ms;
   }
   .duration-\[400ms\] {
     --tw-duration: 400ms;
@@ -2826,6 +2841,9 @@
   }
   .\[border\:var\(--global-border-width\)_solid_currentColor\] {
     border: var(--global-border-width) solid currentColor;
+  }
+  .\[grid-area\:1\/1\] {
+    grid-area: 1/1;
   }
   .\[grid-area\:product-content\] {
     grid-area: product-content;
@@ -2994,6 +3012,17 @@
       .has-disabled\:hover\:border-current\/30:has(:disabled):hover {
         border-color: color-mix(in oklab, currentcolor 30%, transparent);
       }
+    }
+  }
+  .data-\[active\]\:pointer-events-auto[data-active] {
+    pointer-events: auto;
+  }
+  .data-\[active\]\:opacity-100[data-active] {
+    opacity: 100%;
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .motion-reduce\:transition-none {
+      transition-property: none;
     }
   }
   @media (width < 1024px) {

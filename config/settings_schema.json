@@ -1937,10 +1937,32 @@
         "content": "Annoucement Bar"
       },
       {
-        "type": "checkbox",
-        "id": "announcement_enable_marquee",
-        "label": "Enable Marquee?",
-        "default": true
+        "type": "select",
+        "id": "announcement_bar_animation",
+        "label": "Animation",
+        "options": [
+          {
+            "value": "",
+            "label": "None"
+          },
+          {
+            "value": "marquee",
+            "label": "Marquee"
+          },
+          {
+            "value": "fade",
+            "label": "Fade Slider"
+          }
+        ],
+        "default": ""
+      },
+      {
+        "type": "number",
+        "id": "announcement_bar_fade_interval",
+        "label": "Fade Slider Interval (seconds)",
+        "default": 4,
+        "info": "Time each announcement stays visible before the next one fades in.",
+        "visible_if": "{{ settings.announcement_bar_animation == 'fade' }}"
       },
       {
         "type": "checkbox",
@@ -1962,26 +1984,30 @@
             "label": "Right To Left"
           }
         ],
-        "default": "left-to-right-marquee"
+        "default": "left-to-right-marquee",
+        "visible_if": "{{ settings.announcement_bar_animation == 'marquee' }}"
       },
       {
         "type": "number",
         "id": "announcement_bar_marquee_duration",
         "label": "Animation Duration (seconds)",
-        "default": 10
+        "default": 10,
+        "visible_if": "{{ settings.announcement_bar_animation == 'marquee' }}"
       },
       {
         "type": "number",
         "id": "announcement_bar_marquee_duration_mobile",
         "label": "Animation Duration (seconds) in mobile",
-        "default": 10
+        "default": 10,
+        "visible_if": "{{ settings.announcement_bar_animation == 'marquee' }}"
       },
       {
         "type": "checkbox",
         "id": "announcement_bar_enable_infinite",
         "label": "Infinite",
         "default": true,
-        "info": "Marquee will be infinitely looped."
+        "info": "Marquee will be infinitely looped.",
+        "visible_if": "{{ settings.announcement_bar_animation == 'marquee' }}"
       }
     ]
   },

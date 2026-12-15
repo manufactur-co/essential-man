@@ -27,6 +27,14 @@
   {% assign marquee_infinite_class = "announcement-bar-marquee__container--infinite" %}
 {% endif %}
 
+{%- assign animation = settings.announcement_bar_animation -%}
+{%- assign fade_slide_count = 0 -%}
+{%- for announcement in announcements -%}
+  {%- if announcement.settings.announcement_bar_text != blank -%}
+    {%- assign fade_slide_count = fade_slide_count | plus: 1 -%}
+  {%- endif -%}
+{%- endfor -%}
+
 {% assign show_announcement = true %}
 {% if settings.announcement_bar_home_page_only %}
   {% unless template == "index" %}
@@ -48,7 +56,7 @@
 {% endcapture %}
 
 {% if show_announcement %}
-  {% if settings.announcement_enable_marquee != blank %}
+  {% if animation == "marquee" %}
     <div class="announcement-bar {{ marquee_class }} marquee-scroller__wrapper relative flex items-center overflow-hidden z-[2] py-[0.0625rem] transition-all"
       {{ alpine_attributes }}
       style="{{ inline_style }}">
@@ -73,6 +81,44 @@
         {% endfor %}
       </div>
       {% render 'script__section', file: "mfr-marquee.js" %}
+    </div>
+  {% elsif animation == "fade" and fade_slide_count > 1 %}
+    <div class="announcement-bar announcement-bar--fade relative flex items-center justify-center overflow-hidden z-[2] py-[0.0625rem] transition-all"
+      {{ alpine_attributes }}>
+      <div class="announcement-bar-fade grid w-full"
+        x-data="MFRAnnouncementFade"
+        data-interval="{{ settings.announcement_bar_fade_interval | default: 4 }}"
+        @mouseenter="pause()"
+        @mouseleave="resume()"
+        @focusin="pause()"
+        @focusout="resume()"
+        @shopify:block:select.window="selectBlock($event.detail.blockId)">
+        {%- assign slide_index = 0 -%}
+        {%- for announcement in announcements -%}
+          {%- if announcement.settings.announcement_bar_text != blank -%}
+            <div class="announcement-bar-marquee__entry marquee-scroller__item announcement-bar-fade__slide [grid-area:1/1] self-center max-w-full [opacity:0] pointer-events-none transition-opacity duration-500 motion-reduce:transition-none data-[active]:opacity-100 data-[active]:pointer-events-auto {{ announcement.settings.font_family }}"
+              id="shopify-block-{{ announcement.id }}"
+              data-fade-slide
+              data-block-id="{{ announcement.id }}"
+              {% if slide_index == 0 %}data-active{% else %}inert{% endif %}
+              x-bind:data-active="active === {{ slide_index }}"
+              x-bind:inert="active !== {{ slide_index }}"
+              {{ announcement.shopify_attributes }}>
+              {%- render "settings__font-settings", block: announcement -%}
+              {%- if announcement.settings.announcement_bar_link != blank -%}
+                <a href="{{ announcement.settings.announcement_bar_link }}"
+                  class="[font-family:var(--custom-font-name-2)] text-[13px] leading-[1.4] font-bold uppercase text-center opacity-70">
+                  {{ announcement.settings.announcement_bar_text | escape }}
+                </a>
+              {%- else -%}
+                <span class="[font-family:var(--custom-font-name-2)] text-[13px] leading-[1.4] font-bold uppercase text-center opacity-70">{{ announcement.settings.announcement_bar_text | escape }}</span>
+              {%- endif -%}
+            </div>
+            {%- assign slide_index = slide_index | plus: 1 -%}
+          {%- endif -%}
+        {%- endfor -%}
+      </div>
+      {%- render "script__section", file: "MFRAnnouncementFade.js" -%}
     </div>
   {% else %}
     <div class="announcement-bar non-marquee relative flex items-center justify-center overflow-hidden z-[2] py-[0.0625rem] transition-all"

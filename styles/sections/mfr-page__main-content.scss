@@ -1,0 +1,118 @@
+@import "../variables";
+@import "../tools/util/util";
+@import "../tools/mixins";
+
+.mfr-page__main-content {
+  // Exception: theme.css h1 rules are unlayered and beat Tailwind utilities.
+  .main-content__title {
+    h1 {
+      margin: 0;
+      font: inherit;
+      letter-spacing: inherit;
+      text-transform: inherit;
+      color: inherit;
+    }
+  }
+
+  // Exception: Shopify's data-sale-opt-out.js injects this form into page.content.
+  .main-content__body {
+    .pc--opt-out-initial {
+      margin-bottom: rem-calc(25);
+    }
+
+    .pc--opt-out-form {
+      align-items: stretch;
+      max-width: none;
+    }
+
+    .pc--opt-out-form-container {
+      align-items: stretch;
+      max-width: none;
+      gap: rem-calc(15);
+    }
+
+    .pc--show-email-field {
+      label {
+        display: flex;
+        align-items: center;
+        justify-content: flex-start;
+        gap: rem-calc(10);
+        width: auto;
+        margin: 0;
+      }
+
+      // core/forms.scss applies the form-inputs mixin to checkboxes too.
+      input[type="checkbox"] {
+        flex: none;
+        width: rem-calc(18);
+        height: rem-calc(18);
+        min-height: 0;
+        margin: 0;
+        padding: 0;
+        border: 0;
+        appearance: auto;
+        accent-color: var(--section-text);
+        cursor: pointer;
+      }
+    }
+
+    .pc--opt-out-form-wrapper {
+      .pc--opt-out-form-field {
+        label {
+          display: block;
+          margin-bottom: rem-calc(10);
+          font-size: var(--font-body-size-small-mobile);
+          font-weight: 500;
+          line-height: 1em;
+          letter-spacing: normal;
+
+          @include breakpoint(large up) {
+            font-size: var(--font-body-size-small);
+          }
+        }
+
+        input {
+          height: auto;
+          min-height: rem-calc(55);
+          max-height: none;
+          margin: 0;
+          padding: rem-calc(12) rem-calc(15);
+          border: rem-calc(1) solid currentColor;
+          background-color: $white;
+          filter: none;
+          @include border-radius(rem-calc(5));
+        }
+      }
+    }
+
+    .pc--opt-out-form-button {
+      width: 100%;
+      height: auto;
+      min-height: rem-calc(65);
+      max-height: none;
+      font-family: var(--font-heading-h2);
+      font-size: rem-calc(16);
+      font-weight: 700;
+      line-height: 1;
+      letter-spacing: normal;
+      text-transform: uppercase;
+      color: var(--section-primary-button-text);
+      background: var(--section-primary-button-bg);
+      border: rem-calc(1) solid var(--section-primary-button-border);
+      filter: none;
+      @include border-radius(rem-calc(5));
+      @include transition($global-transition);
+
+      @include hover {
+        color: var(--section-primary-button-text-hover);
+        background: var(--section-primary-button-bg-hover);
+        border-color: var(--section-primary-button-border-hover);
+      }
+    }
+
+    .pc--opt-out-form-message {
+      justify-content: flex-start;
+      margin-top: rem-calc(15);
+    }
+  }
+}
