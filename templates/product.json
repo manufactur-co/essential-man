@@ -4314,7 +4314,7 @@
               "settings": {
                 "title": "",
                 "caption": "<p>EACH INGREDIENT IS CHOSEN FOR ITS GRADE, WHEREVER IN THE WORLD IT IS MADE. MADE IN USA WITH GLOBALLY SOURCED COMPONENTS.</p>",
-                "bg_color": "#eeece5",
+                "bg_color": "rgba(0,0,0,0)",
                 "text_color": "#1e1b22",
                 "enable_width_settings": false,
                 "width_mobile": false,
