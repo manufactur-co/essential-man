@@ -1540,7 +1540,7 @@
             "section_content_title_XiePwN": {
               "type": "_section-content__title",
               "settings": {
-                "heading": "Explore the System",
+                "heading": "SHOP TEXTURE POWDER",
                 "disable_animation": false,
                 "enable_nobr": false,
                 "header_style": "h1",
@@ -1596,6 +1596,7 @@
             },
             "section_content_text_J6NKLm": {
               "type": "_section-content__text",
+              "disabled": true,
               "settings": {
                 "text": "<p><strong>SINGLE PRODUCTS (02)</strong></p>",
                 "disable_animation": false,
