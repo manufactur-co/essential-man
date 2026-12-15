@@ -1,5 +1,6 @@
 {%- assign media_video = block.settings.video -%}
 {%- assign media_image = block.settings.image -%}
+{%- assign page_product_id = product.id -%}
 {%- assign product = block.settings.product -%}
 {%- assign reviewer_name = block.settings.reviewer_name -%}
 {%- assign hair_type = block.settings.hair_type -%}
@@ -55,7 +56,12 @@
       </div>
 
       {%- if product != blank -%}
-        <a href="{{ product.url }}" class="customer-testimonials__entry-v4-button button tertiary shrink-0 w-[72px] !min-h-[34px] !py-[11px] !px-[20px] !text-[13px]">Shop</a>
+        <a href="{{ product.url }}"
+          class="customer-testimonials__entry-v4-button button tertiary shrink-0 w-[72px] !min-h-[34px] !py-[11px] !px-[20px] !text-[13px]"
+          {%- if page_product_id != blank and product.id == page_product_id %}
+          x-data
+          @click.prevent='window.scrollTo({ top: 0, behavior: "smooth" })'
+          {%- endif -%}>Shop</a>
       {%- endif -%}
     </div>
   </div>

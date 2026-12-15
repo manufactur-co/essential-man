@@ -78,7 +78,12 @@
               </div>
 
               {%- if entry_product != blank -%}
-                <a href="{{ entry_product.url }}" class="customer-testimonials__entry-v4-button button tertiary shrink-0 w-[72px] !min-h-[34px] !py-[11px] !px-[20px] !text-[13px]">Shop</a>
+                <a href="{{ entry_product.url }}"
+                  class="customer-testimonials__entry-v4-button button tertiary shrink-0 w-[72px] !min-h-[34px] !py-[11px] !px-[20px] !text-[13px]"
+                  {%- if product != blank and entry_product.id == product.id %}
+                  x-data
+                  @click.prevent='window.scrollTo({ top: 0, behavior: "smooth" })'
+                  {%- endif -%}>Shop</a>
               {%- endif -%}
             </div>
           </div>

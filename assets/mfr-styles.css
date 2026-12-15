@@ -4315,6 +4315,9 @@
   .\[\&\>\*\:not\(\:last-child\)\]\:mb-\[1em\] > :not(:last-child) {
     margin-bottom: 1em;
   }
+  .\[\&\>\*\>\.button\]\:self-stretch > * > .button {
+    align-self: stretch;
+  }
   .\[\&\>\.mfr-video-with-controls\]\:absolute > .mfr-video-with-controls {
     position: absolute;
   }

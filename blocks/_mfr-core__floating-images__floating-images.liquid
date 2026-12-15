@@ -1,5 +1,13 @@
 {%- render "settings__block-layout-controls" -%}
-{%- if block.settings.min_height_mobile != 0 and block.settings.min_height_mobile != blank -%}
+{%- if block.settings.min_height_mobile_custom != blank -%}
+  <style>
+    @media (max-width: 1023px) {
+      #shopify-block-{{ block.id }} {
+        min-height: {{ block.settings.min_height_mobile_custom }};
+      }
+    }
+  </style>
+{%- elsif block.settings.min_height_mobile != 0 and block.settings.min_height_mobile != blank -%}
   <style>
     @media (max-width: 1023px) {
       #shopify-block-{{ block.id }} {
@@ -36,6 +44,12 @@
       "label": "Min Height - Mobile",
       "default": 0,
       "info": "in pixels. Leave at 0 for no min height."
+    },
+    {
+      "type": "text",
+      "id": "min_height_mobile_custom",
+      "label": "Min Height Custom - Mobile",
+      "info": "Overrides Min Height - Mobile. Any CSS value, e.g. min(170vw, 800px), so height scales with screen width."
     },
     {
       "type": "number",

@@ -14,10 +14,28 @@
     "header_announcement_bar_XtRbkg": {
       "type": "header__announcement-bar",
       "blocks": {
+        "announcement_eCdMDb": {
+          "type": "announcement",
+          "settings": {
+            "announcement_bar_text": "FLAT $4.95 SHIPPING. FREE ON 2 OR MORE.",
+            "announcement_bar_link": "",
+            "enable_font_settings": false,
+            "font_family": "",
+            "font_case": "",
+            "font_size_mobile": 0,
+            "line_height_mobile": 0,
+            "letter_spacing_mobile": 0,
+            "font_weight_mobile": "",
+            "font_size_desktop": 0,
+            "line_height_desktop": 0,
+            "letter_spacing_desktop": 0,
+            "font_weight_desktop": ""
+          }
+        },
         "announcement_GUcm6e": {
           "type": "announcement",
           "settings": {
-            "announcement_bar_text": "I am essential man™",
+            "announcement_bar_text": "10% OFF YOUR FIRST ORDER.",
             "announcement_bar_link": "",
             "enable_font_settings": false,
             "font_family": "",
@@ -34,6 +52,7 @@
         }
       },
       "block_order": [
+        "announcement_eCdMDb",
         "announcement_GUcm6e"
       ],
       "settings": {
