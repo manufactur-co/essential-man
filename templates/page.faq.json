@@ -382,8 +382,8 @@
                 "q1_faq01a1": {
                   "type": "_accordion",
                   "settings": {
-                    "title": "What hair types are these products best for?",
-                    "content": "<p>Both products work across hair types, from fine to thick. Texture Powder is built for shorter to medium cuts where root lift and defined separation matter most. Matte Clay is built for thicker hair and longer styles where hold and shape have to last. Both are invisible on every hair color, including dark hair. No white cast, no chalk.</p>",
+                    "title": "What is texture powder?",
+                    "content": "<p>A dry styling powder you pump into the roots for lift, volume and texture. Some call it hair powder, volume powder or styling powder. Essential Man's Texture Powder leaves a matte finish and nothing you can see.</p>",
                     "initially_open": true
                   },
                   "blocks": {}
@@ -391,8 +391,8 @@
                 "q2_faq01a2": {
                   "type": "_accordion",
                   "settings": {
-                    "title": "Will my hair feel stiff or dry?",
-                    "content": "<p>No. Texture Powder builds grip from minerals, not polymers, so the hair moves naturally through the day. Matte Clay holds<br/>without locking. Both rework with touch.</p>",
+                    "title": "Will it show in my hair?",
+                    "content": "<p>No. It is made to disappear, on dark hair too. Use 3 to 5 pumps at the roots and work it through. If you can see powder, you used more than you need.</p>",
                     "initially_open": false
                   },
                   "blocks": {}
@@ -400,8 +400,8 @@
                 "q3_faq01a3": {
                   "type": "_accordion",
                   "settings": {
-                    "title": "Can I restyle through the day?",
-                    "content": "<p>Yes. Both formulas reactivate with touch. Run your fingers through, and the hold returns.</p>",
+                    "title": "How long does the hold last?",
+                    "content": "<p>Through the day. Run your hands through it and the shape comes back.</p>",
                     "initially_open": false
                   },
                   "blocks": {}
@@ -409,8 +409,8 @@
                 "q4_faq01a4": {
                   "type": "_accordion",
                   "settings": {
-                    "title": "What's in the formula, and what's left out?",
-                    "content": "<p>Both products are mineral-driven and built<br/>without compromise. No parabens, sulfates, silicones, synthetic fragrance, talc, or PEGs. Texture Powder is fragrance-free. Matte Clay carries citrus, coconut, and warm musk. Every ingredient earns its place. See the standard for how each formula is built.</p>",
+                    "title": "How long does one bottle last?",
+                    "content": "<p>Most guys get 2 to 3 months.​</p>",
                     "initially_open": false
                   },
                   "blocks": {}
@@ -418,8 +418,8 @@
                 "accordion_nngYzj": {
                   "type": "_accordion",
                   "settings": {
-                    "title": "Are these safe for daily use?",
-                    "content": "<p>Yes. Both formulas are built for daily use without buildup. They wash out clean and contain no ingredients with known endocrine concerns or scalp irritants. Daily use is the baseline.</p>",
+                    "title": "Why does the bottle feel so light?",
+                    "content": "<p>Because the powder is almost weightless. 4 g fills the bottle.</p>",
                     "initially_open": false
                   },
                   "blocks": {}
@@ -427,8 +427,8 @@
                 "accordion_hzKFQ3": {
                   "type": "_accordion",
                   "settings": {
-                    "title": "What if it doesn't work for me?",
-                    "content": "<p>Use it for 60 days. If it doesn't perform, send it back for a full refund. No conditions, no questions. Contact us and it is handled.</p>",
+                    "title": "Does it work on curly hair?",
+                    "content": "<p>Yes. Get it right into the roots. It works alone, and it layers over your usual styler.</p>",
                     "initially_open": false
                   },
                   "blocks": {}
@@ -436,8 +436,71 @@
                 "accordion_LQHjib": {
                   "type": "_accordion",
                   "settings": {
-                    "title": "How long does shipping take?",
-                    "content": "<p>Orders ship within one business day. Free shipping on orders over $50. Tracking is sent the moment your order leaves our facility.</p>",
+                    "title": "How will my hair feel?",
+                    "content": "<p>Dry, with a light grip at the roots. That grip is the hold. It does not go hard and it does not shine.</p>",
+                    "initially_open": false
+                  },
+                  "blocks": {}
+                },
+                "accordion_pWYqDF": {
+                  "type": "_accordion",
+                  "settings": {
+                    "title": "Does it wash out?",
+                    "content": "<p>Yes, with your normal shampoo. The fifth ingredient is there for exactly that.</p>",
+                    "initially_open": false
+                  },
+                  "blocks": {}
+                },
+                "accordion_gDTNaq": {
+                  "type": "_accordion",
+                  "settings": {
+                    "title": "Can I use it every day?",
+                    "content": "<p>Yes. Use it on dry hair and wash it out with your normal shampoo.</p>",
+                    "initially_open": false
+                  },
+                  "blocks": {}
+                },
+                "accordion_bADxCJ": {
+                  "type": "_accordion",
+                  "settings": {
+                    "title": "Can I use it with other products?",
+                    "content": "<p>Yes. Style as usual, let your hair dry, then pump the powder into the roots.</p>",
+                    "initially_open": false
+                  },
+                  "blocks": {}
+                },
+                "accordion_KhCzDg": {
+                  "type": "_accordion",
+                  "settings": {
+                    "title": "Is it scented?",
+                    "content": "<p>No. It is fragrance free.</p>",
+                    "initially_open": false
+                  },
+                  "blocks": {}
+                },
+                "accordion_CAkHFk": {
+                  "type": "_accordion",
+                  "settings": {
+                    "title": "What is in it?",
+                    "content": "<p>Five ingredients: silica silylate, rice starch, arrowroot, silica and sodium stearoyl glutamate. No endocrine disruptors, no synthetic styling polymers, no parabens, phthalates, aerosols, talc, or artificial dyes.</p>",
+                    "initially_open": false
+                  },
+                  "blocks": {}
+                },
+                "accordion_FVdRAn": {
+                  "type": "_accordion",
+                  "settings": {
+                    "title": "Where is it made?",
+                    "content": "<p>Made in USA with globally sourced components.</p>",
+                    "initially_open": false
+                  },
+                  "blocks": {}
+                },
+                "accordion_d7LJK3": {
+                  "type": "_accordion",
+                  "settings": {
+                    "title": "Can I travel with it?",
+                    "content": "<p>Yes. It is a 4 g dry powder and it goes in a carry-on.</p>",
                     "initially_open": false
                   },
                   "blocks": {}
@@ -450,7 +513,14 @@
                 "q4_faq01a4",
                 "accordion_nngYzj",
                 "accordion_hzKFQ3",
-                "accordion_LQHjib"
+                "accordion_LQHjib",
+                "accordion_pWYqDF",
+                "accordion_gDTNaq",
+                "accordion_bADxCJ",
+                "accordion_KhCzDg",
+                "accordion_CAkHFk",
+                "accordion_FVdRAn",
+                "accordion_d7LJK3"
               ]
             }
           },
