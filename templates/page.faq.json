@@ -964,7 +964,7 @@
                   "settings": {
                     "title": "How long does delivery take?",
                     "content": "<p>Orders placed by 2 pm ET on a business day usually ship the same day. Delivery in the US takes 3 to 8 business days.</p>",
-                    "initially_open": true
+                    "initially_open": false
                   },
                   "blocks": {}
                 },
@@ -973,7 +973,7 @@
                   "settings": {
                     "title": "How do I track my order? ",
                     "content": "<p>You get an email with a tracking link when your order ships.</p>",
-                    "initially_open": true
+                    "initially_open": false
                   },
                   "blocks": {}
                 },
@@ -982,7 +982,7 @@
                   "settings": {
                     "title": "18. My order arrived damaged. What now?",
                     "content": "<p>Tell us within 14 days of delivery, with a photo, and we replace it or refund you.</p>",
-                    "initially_open": true
+                    "initially_open": false
                   },
                   "blocks": {}
                 }
