@@ -35,6 +35,20 @@
     }
 
     .product-top__images-grid {
+      // Desktop only: pills overlay the first grid image. On mobile the
+      // carousel pills sit in flow below the image (Tailwind in markup).
+      .product-top__images-pills {
+        position: absolute;
+        bottom: 60px;
+        left: 0;
+        right: 0;
+        padding: 0 30px;
+        display: flex;
+        flex-wrap: wrap;
+        justify-content: center;
+        gap: 10px;
+      }
+
       .product-top__images-item {
         border-top: 1px solid currentColor;
 
@@ -76,22 +90,6 @@
         top: 30%;
       }
     }
-
-    .product-top__images-pills {
-      position: absolute;
-      bottom: 30px;
-      left: 0;
-      right: 0;
-      padding: 0 30px;
-      display: flex;
-      flex-wrap: wrap;
-      justify-content: center;
-      gap: 10px;
-
-      @include breakpoint(large up) {
-        bottom: 60px;
-      }
-    }
   }
 
   .product-top__info {
@@ -123,5 +121,14 @@
 
     &__options-frequencies {
     }
+  }
+}
+
+// Mobile sticky bar lives outside the section (teleported to <body>), so
+// reserve room at the end of the page while it is showing. The body class
+// is toggled by the Submit Button block.
+body.has-product-top-sticky-bar {
+  @include breakpoint(medium down) {
+    padding-bottom: calc(#{rem-calc(66)} + env(safe-area-inset-bottom));
   }
 }

@@ -16,9 +16,11 @@ if (!window._mfrAlpineRegistered["MFRProductTop"]) {
       currentSavingsValue: null,
       discount: 0,
       selectedPack: null,
+      selectedLabel: "",
       packDiscountType: "",
       packDiscountValue: 0,
       formLoading: false,
+      stickyBarVisible: false,
       init() {
         this.selectedVariantScript = this.$el.querySelector(
           this.selectors.selectedVariant
@@ -128,6 +130,7 @@ if (!window._mfrAlpineRegistered["MFRProductTop"]) {
       selectPack(input) {
         input.checked = true;
         this.selectedPack = input.value;
+        this.selectedLabel = input.dataset.label || "";
         this.packDiscountType = input.dataset.discountType || "";
         this.packDiscountValue = Number(input.dataset.discountValue) || 0;
         this.currentQuantity = Number(input.dataset.quantity) || 1;
@@ -190,6 +193,11 @@ if (!window._mfrAlpineRegistered["MFRProductTop"]) {
       },
       setDiscount(discount) {
         this.discount = discount;
+      },
+      // Mobile sticky bar: show once the main Add To Cart has scrolled
+      // above the viewport, hide while it is visible or still below.
+      updateStickyBar(element) {
+        this.stickyBarVisible = element.getBoundingClientRect().bottom < 0;
       },
       updateUrl(property, value) {
         if ("URLSearchParams" in window) {

@@ -1,5 +1,7 @@
 {%- assign product_form_id = "product-form-" | append: product.id -%}
 {%- assign current_variant = product.selected_or_first_available_variant -%}
+{%- assign sticky_bar_id = "product-top-sticky-" | append: section.id -%}
+{%- assign sticky_bar_title = block.settings.sticky_bar_title | default: product.title -%}
 
 {%- liquid
   assign check_against_inventory = true
@@ -34,7 +36,13 @@
     -%}
       {%- render 'product-form__hidden-input', product: product -%}
 
-      <div class="product-top__submit flex flex-col items-stretch justify-start gap-[0.5625rem] grow w-full">
+      <div
+        class="product-top__submit flex flex-col items-stretch justify-start gap-[0.5625rem] grow w-full"
+        {%- if block.settings.enable_sticky_bar %}
+          x-intersect:enter='stickyBarVisible = false'
+          x-intersect:leave='updateStickyBar($el)'
+          @scroll.window.debounce.100ms='updateStickyBar($el)'
+        {%- endif %}>
         <button
           class="button add-to-cart primary [font-family:var(--font-heading-h2)] text-[15px] font-[500] uppercase leading-[36px] w-full rounded-[5px] px-5 py-2.5"
           type="submit"
@@ -76,6 +84,73 @@
     {%- endform -%}
 
     {%- render 'script__section', file: "MFRProductForm.js" -%}
+
+    {%- if block.settings.enable_sticky_bar -%}
+      {%- comment -%}
+        Mobile sticky bar. Teleported to <body> so it can sit above the
+        stacked .shopify-section wrappers; the section's color scheme is
+        re-applied to it with its own id. Its button submits the main form.
+      {%- endcomment -%}
+      {%- render "renderer__color-scheme",
+        name: "section",
+        color_scheme: section.settings.color_scheme,
+        selector: "body",
+        section_id: sticky_bar_id -%}
+
+      <template x-teleport="body">
+        <div
+          class="product-top__sticky-bar fixed inset-x-0 bottom-0 z-[50] large:hidden border-t border-current/20 [color:var(--section-text)] [background:var(--section-background)] transition-[transform,visibility] duration-300 ease-out"
+          id="{{ sticky_bar_id }}"
+          {%- if section.settings.bg_color != blank and section.settings.bg_color != 'rgba(0,0,0,0)' %}
+            style="background: {{ section.settings.bg_color }};"
+          {%- endif %}
+          x-effect='document.body.classList.toggle("has-product-top-sticky-bar", stickyBarVisible)'
+          :class='stickyBarVisible ? "visible translate-y-0" : "invisible translate-y-full"'>
+          <div class="product-top__sticky-bar__inner flex items-center justify-between gap-[12px] w-full px-[20px] pt-[10px] pb-[calc(10px_+_env(safe-area-inset-bottom))]">
+            <div class="product-top__sticky-bar__info flex flex-col gap-[2px] min-w-0">
+              <div class="product-top__sticky-bar__title min-w-0 [&>p]:truncate [font-family:var(--font-heading-h2)] text-[16px] font-[500] leading-[1.1] uppercase">
+                <p>{{ sticky_bar_title }}</p>
+              </div>
+              <div class="product-top__sticky-bar__meta flex items-baseline gap-[6px] [font-family:var(--font-body)] text-[12px] font-[700] leading-[1.3] uppercase opacity-60">
+                <span
+                  class="product-top__sticky-bar__pack"
+                  x-text='selectedLabel'
+                  x-show='selectedLabel'></span>
+                <span
+                  class="product-top__sticky-bar__separator"
+                  x-show='selectedLabel'
+                  aria-hidden="true">&middot;</span>
+                <span
+                  class="product-top__sticky-bar__price"
+                  x-text='currentPriceValue'>
+                  {{- current_variant.price | money_without_trailing_zeros -}}
+                </span>
+              </div>
+            </div>
+
+            <button
+              class="product-top__sticky-bar__button shrink-0 rounded-[5px] px-[18px] py-[10px] border border-transparent [background:var(--section-primary-button-bg,#1e1b22)] [font-family:var(--font-heading-h2)] text-[14px] font-[500] leading-[24px] uppercase cursor-pointer disabled:opacity-50 disabled:cursor-not-allowed"
+              type="submit"
+              form="{{ product_form_id }}"
+              {%- if current_variant.available == false or quantity_rule_soldout or current_variant == null %}
+                disabled
+              {%- else %}
+                @click='$store.offCanvasCart?.openOffcanvas(); $store.offCanvasProductForm?.closeOffcanvas()'
+              {%- endif %}>
+              <span class="product-top__sticky-bar__label [color:var(--section-primary-button-text,#eeece5)]">
+                {%- if current_variant == null -%}
+                  {{- block.settings.unavailable_label | default: "Unavailable" -}}
+                {%- elsif current_variant.available == false or quantity_rule_soldout -%}
+                  {{- block.settings.sold_out_label | default: "Sold Out" -}}
+                {%- else -%}
+                  {{- block.settings.add_to_cart_label | default: "Add To Cart" -}}
+                {%- endif -%}
+              </span>
+            </button>
+          </div>
+        </div>
+      </template>
+    {%- endif -%}
   </div>
 
 </div>
@@ -113,6 +188,24 @@
       "type": "textarea",
       "id": "bottom_caption",
       "label": "Bottom Caption"
+    },
+    {
+      "type": "header",
+      "content": "Mobile Sticky Bar"
+    },
+    {
+      "type": "checkbox",
+      "id": "enable_sticky_bar",
+      "label": "Enable Sticky Bar",
+      "default": true,
+      "info": "On mobile and tablet, a bar with the product and an Add To Cart button follows the scroll once the main button is scrolled past."
+    },
+    {
+      "type": "text",
+      "id": "sticky_bar_title",
+      "label": "Sticky Bar Title",
+      "info": "Leave empty to use the product title.",
+      "visible_if": "{{ block.settings.enable_sticky_bar }}"
     },
     {
       "type": "header",

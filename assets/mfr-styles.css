@@ -1979,6 +1979,9 @@
   .pt-\[16\.9\%\] {
     padding-top: 16.9%;
   }
+  .pt-\[16px\] {
+    padding-top: 16px;
+  }
   .pt-\[20px\] {
     padding-top: 20px;
   }
@@ -2059,6 +2062,9 @@
   }
   .pb-\[40px\] {
     padding-bottom: 40px;
+  }
+  .pb-\[44px\] {
+    padding-bottom: 44px;
   }
   .pb-\[calc\(10px_\+_env\(safe-area-inset-bottom\)\)\] {
     padding-bottom: calc(10px + env(safe-area-inset-bottom));

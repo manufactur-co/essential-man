@@ -87,7 +87,7 @@
         {% endif %}
         {% if forloop.first %}
           {%- if carousel_pills != blank or product.options_with_values.size > 0 -%}
-            <div class="product-top__images-pills">
+            <div class="product-top__images-pills flex flex-wrap justify-center gap-[10px] px-[20px] pt-[16px] pb-[44px]">
               {%- for pill in carousel_pills.value -%}
                 <div class="[font-family:var(--font-body)] text-[12px] font-[700] leading-[1em] uppercase rounded-[5px] px-[8px] py-[7px] bg-[var(--soft-stone,#d5d1c8)] text-[color:var(--carbon,#1e1b22)]">
                   <span>{{ pill }}</span>
