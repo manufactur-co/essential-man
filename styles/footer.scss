@@ -170,6 +170,12 @@ $footer-socket-padding-desktop: rem-calc(28px) 0;
     }
   }
 
+  // Schema class wrapper — the bottom column centers its children, so stretch
+  // the copyright block to full width for the left/right split.
+  &__copyright {
+    width: 100%;
+  }
+
   &__menu {
     &-label {
       font-size: rem-calc(20px);

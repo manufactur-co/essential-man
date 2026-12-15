@@ -1,8 +1,12 @@
 {%- render 'settings__block-layout-controls' -%}
-<div class="footer__copyright" {{ block.shopify_attributes }} style="opacity: {{ block.settings.opacity | divided_by: 100.0 }};">
-  <div class="footer__copyright__inner">
+<div class="footer__copyright w-full" {{ block.shopify_attributes }} style="opacity: {{ block.settings.opacity | divided_by: 100.0 }};">
+  <div class="footer__copyright__inner flex flex-col items-center gap-[8px] large:flex-row large:justify-between large:items-center">
     <div class="footer__copyright__text text-[10px] uppercase tracking-[1px] [color:var(--section-text)] font-bold">
-      <p>© {{ block.settings.copyright_text | default: shop.name }}&nbsp;&nbsp;&nbsp;Site by <a href="https://manufactur.co/" target="_blank" rel="noopener">Manufactur</a></p>
+      <p>© {{ block.settings.copyright_text | default: shop.name }}</p>
+    </div>
+
+    <div class="footer__copyright__credit text-[10px] uppercase tracking-[1px] [color:var(--section-text)] font-bold">
+      <p>Site by <a href="https://manufactur.co/" target="_blank" rel="noopener">Manufactur</a></p>
     </div>
   </div>
 </div>

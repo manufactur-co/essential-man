@@ -5,13 +5,33 @@
       <div class="footer__menu__heading [font-family:var(--font-heading-h5)] [font-size:var(--font-heading-h5-size-mobile)] large:[font-size:var(--font-heading-h5-size)] [line-height:var(--font-heading-h5-line-height-mobile)] large:[line-height:var(--font-heading-h5-line-height)] [font-weight:var(--font-heading-h5-weight)] uppercase [color:var(--essential-white,#eeece5)] mb-[12px] large:mb-[23px]"><p>{{ block.settings.heading }}</p></div>
     {%- endif -%}
 
-    {%- if block.settings.menu != blank -%}
+    {%- comment -%}
+      Shopify only sends the data-sharing opt-out link to visitors in the
+      store's privacy regions. The fallback renders it for everyone else,
+      unless the menu already includes it.
+    {%- endcomment -%}
+    {%- assign menu_links = linklists[block.settings.menu].links -%}
+    {%- assign menu_urls = menu_links | map: 'url' | join: ',' -%}
+    {%- assign show_privacy_fallback = false -%}
+    {%- if block.settings.show_privacy_link and block.settings.privacy_link_label != blank -%}
+      {%- unless menu_urls contains 'data-sharing-opt-out' -%}
+        {%- assign show_privacy_fallback = true -%}
+      {%- endunless -%}
+    {%- endif -%}
+
+    {%- if menu_links.size > 0 or show_privacy_fallback -%}
       <ul class="footer__menu__links">
-        {%- for link in linklists[block.settings.menu].links -%}
+        {%- for link in menu_links -%}
           <li class="footer__menu__item">
             <a class="footer__menu__link [font-family:var(--font-body)] [font-size:var(--font-body-size-regular-mobile)] large:[font-size:var(--font-body-size-regular)] font-[700] leading-[24px] large:leading-[20px] uppercase [color:var(--essential-white,#eeece5)] opacity-70" href="{{ link.url }}">{{ link.title }}</a>
           </li>
         {%- endfor -%}
+
+        {%- if show_privacy_fallback -%}
+          <li class="footer__menu__item">
+            <a class="footer__menu__link [font-family:var(--font-body)] [font-size:var(--font-body-size-regular-mobile)] large:[font-size:var(--font-body-size-regular)] font-[700] leading-[24px] large:leading-[20px] uppercase [color:var(--essential-white,#eeece5)] opacity-70" href="{{ pages['data-sharing-opt-out'].url | default: '/pages/data-sharing-opt-out' }}">{{ block.settings.privacy_link_label }}</a>
+          </li>
+        {%- endif -%}
       </ul>
     {%- endif -%}
   </div>
@@ -35,6 +55,24 @@
         "type": "link_list",
         "id": "menu",
         "label": "Menu Links"
+      },
+      {
+        "type": "header",
+        "content": "Privacy Link Settings"
+      },
+      {
+        "type": "checkbox",
+        "id": "show_privacy_link",
+        "label": "Always show privacy choices link",
+        "default": false,
+        "info": "Shopify shows the data-sharing opt-out link only in your selected privacy regions. Turn this on to show it to everyone."
+      },
+      {
+        "type": "text",
+        "id": "privacy_link_label",
+        "label": "Privacy link label",
+        "default": "Do Not Sell My Personal Information",
+        "visible_if": "{{ block.settings.show_privacy_link }}"
       },
       {
         "type": "header",

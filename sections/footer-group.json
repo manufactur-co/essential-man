@@ -693,6 +693,7 @@
               "settings": {
                 "heading": "Support",
                 "menu": "mfr-footer-menu-support",
+                "show_privacy_link": true,
                 "enable_width_settings": false,
                 "width_mobile": false,
                 "width_mobile_value": 0,
@@ -1134,6 +1135,7 @@
                   "settings": {
                     "heading": "Support",
                     "menu": "mfr-footer-menu-support",
+                    "show_privacy_link": true,
                     "enable_width_settings": false,
                     "width_mobile": false,
                     "width_mobile_value": 0,
