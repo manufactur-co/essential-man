@@ -1,0 +1,595 @@
+{%- comment -%}
+--------------------------------------
+assign section settings to variables
+--------------------------------------
+{%- endcomment -%}
+
+{% render 'style-tags__section', asset_file_name: "mfr-page__contact-form.css" %}
+{%- assign container_width = section.settings.container_width -%}
+{%- assign max_width = section.settings.max_width -%}
+{%- assign grid_gutter = section.settings.grid_gutter -%}
+{%- assign custom_class = section.settings.custom_class -%}
+
+{%- assign section_id = section.settings.custom_id | default: section.id -%}
+{% render 'renderer__color-scheme', name: "section", color_scheme: section.settings.color_scheme, selector: ".shopify-section", section_id: section_id %}
+
+{%- if max_width != 0 and container_width == "" -%}
+  {%- capture max_width_style -%}
+    style="max-width: {{ max_width }}rem;"
+  {%- endcapture -%}
+{%- endif -%}
+
+{% capture spacer %}
+  --top-spacing-mobile: {{ section.settings.top_spacing_mobile | default: 100}}px;
+  --bottom-spacing-mobile: {{ section.settings.bottom_spacing_mobile | default: 100 }}px;
+  --top-spacing-desktop: {{ section.settings.top_spacing_desktop | default: 100 }}px;
+  --bottom-spacing-desktop: {{ section.settings.bottom_spacing_desktop | default: 100 }}px;
+{% endcapture %}
+
+{%- capture success_message -%}
+  {%- if section.settings.success_message != blank -%}
+    <div class="contact-form__success [color:var(--section-text)]">
+      {{ section.settings.success_message }}
+    </div>
+  {%- endif -%}
+{%- endcapture -%}
+
+<section class="mfr-page__contact-form {{ custom_class }} {{ grid_gutter }}" id="{{ section_id }}">
+  <div class="section-spacer background {{ grid_gutter }} pt-[var(--top-spacing-mobile)] pb-[var(--bottom-spacing-mobile)] large:pt-[var(--top-spacing-desktop)] large:pb-[var(--bottom-spacing-desktop)]" style="{{ spacer }}">
+    <div class="grid-container{% if container_width == 'full' %} full max-w-none px-0{% else %} mx-auto max-w-[var(--grid-container-max-width)] px-[var(--grid-container-padding-mobile)] large:px-[var(--grid-container-padding-desktop)]{% endif %} w-full relative z-[1]" {{ max_width_style }}>
+      <div class="contact-form__inner mx-auto flex w-full max-w-[37.5rem] flex-col gap-[25px] text-left [color:var(--section-text)]">
+        {%- if section.settings.title != blank or section.settings.description != blank -%}
+          <div class="contact-form__header flex flex-col gap-[25px] uppercase">
+            {%- if section.settings.title != blank -%}
+              <div class="contact-form__title [font-family:var(--font-heading-h2)] text-[34px] font-medium leading-[1.1]">
+                {{ section.settings.title | escape }}
+              </div>
+            {%- endif -%}
+            {%- if section.settings.description != blank -%}
+              <div class="contact-form__description [font-family:var(--font-body)] text-[14px] leading-[1.4]">
+                {{ section.settings.description }}
+              </div>
+            {%- endif -%}
+          </div>
+        {%- endif -%}
+
+        {%- if section.settings.embed_code != blank -%}
+          <div class="contact-form__embed">
+            {{ section.settings.embed_code }}
+          </div>
+        {%- else -%}
+          <div class="contact-form__body flex w-full flex-col items-stretch">
+            {%- assign form_id = 'ContactForm-' | append: section.id -%}
+
+            {%- form 'contact', id: form_id, class: 'contact-form__form' -%}
+              {%- if form.posted_successfully? -%}
+                {{ success_message }}
+              {%- else -%}
+                {%- if form.errors -%}
+                  <div class="contact-form__errors flex flex-col gap-[5px] mb-[15px] text-[14px] leading-[1.4] [color:var(--section-text)]" role="alert">
+                    {%- for field in form.errors -%}
+                      <span class="contact-form__error">
+                        {%- if field == 'form' -%}
+                          {{ form.errors.messages[field] }}
+                        {%- else -%}
+                          <strong>{{ form.errors.translated_fields[field] }}</strong> {{ form.errors.messages[field] }}
+                        {%- endif -%}
+                      </span>
+                    {%- endfor -%}
+                  </div>
+                {%- endif -%}
+
+                {%- for block in section.blocks -%}
+                  <div class="contact-form__block contact-form__block--{{ block.type }} mb-[15px] last:mb-0" {{ block.shopify_attributes }}>
+                    {%- case block.type -%}
+                      {%- when 'email' -%}
+                        {%- if block.settings.separate_name -%}
+                          <div class="contact-form__name-row flex items-start gap-[6px] mb-[10px] large:gap-[8px]">
+                            <div class="contact-form__item flex flex-1 min-w-0 flex-col items-stretch">
+                              <label for="{{ section.id }}-first-name"
+                                class="contact-form__label block [font-size:var(--font-body-size-small-mobile)] large:[font-size:var(--font-body-size-small)] leading-[1em] font-medium mb-[10px]">First Name</label>
+                              <input type="text"
+                                id="{{ section.id }}-first-name"
+                                class="contact-form__input"
+                                name="contact[first_name]"
+                                placeholder="{{ block.settings.first_name_placeholder | escape }}"
+                                autocomplete="given-name"
+                                autocapitalize="words"
+                                required
+                                value="{% if form.first_name %}{{ form.first_name }}{% elsif customer %}{{ customer.first_name }}{% endif %}">
+                            </div>
+                            <div class="contact-form__item flex flex-1 min-w-0 flex-col items-stretch">
+                              <label for="{{ section.id }}-last-name"
+                                class="contact-form__label block [font-size:var(--font-body-size-small-mobile)] large:[font-size:var(--font-body-size-small)] leading-[1em] font-medium mb-[10px]">Last Name</label>
+                              <input type="text"
+                                id="{{ section.id }}-last-name"
+                                class="contact-form__input"
+                                name="contact[last_name]"
+                                placeholder="{{ block.settings.last_name_placeholder | escape }}"
+                                autocomplete="family-name"
+                                autocapitalize="words"
+                                required
+                                value="{% if form.last_name %}{{ form.last_name }}{% elsif customer %}{{ customer.last_name }}{% endif %}">
+                            </div>
+                          </div>
+                        {%- else -%}
+                          <div class="contact-form__item flex flex-col items-stretch mb-[10px]">
+                            <label for="{{ section.id }}-name"
+                              class="contact-form__label block [font-size:var(--font-body-size-small-mobile)] large:[font-size:var(--font-body-size-small)] leading-[1em] font-medium mb-[10px]">Name</label>
+                            <input type="text"
+                              id="{{ section.id }}-name"
+                              class="contact-form__input"
+                              name="contact[name]"
+                              placeholder="{{ block.settings.name_placeholder | escape }}"
+                              autocomplete="name"
+                              autocapitalize="words"
+                              required
+                              value="{% if form.name %}{{ form.name }}{% elsif customer %}{{ customer.name }}{% endif %}">
+                          </div>
+                        {%- endif -%}
+
+                        <div class="contact-form__item flex flex-col items-stretch">
+                          <label for="{{ section.id }}-email"
+                            class="contact-form__label block [font-size:var(--font-body-size-small-mobile)] large:[font-size:var(--font-body-size-small)] leading-[1em] font-medium mb-[10px]">Email</label>
+                          <input type="email"
+                            id="{{ section.id }}-email"
+                            class="contact-form__input"
+                            name="contact[email]"
+                            placeholder="{{ block.settings.email_placeholder | escape }}"
+                            autocomplete="email"
+                            autocorrect="off"
+                            autocapitalize="off"
+                            required
+                            value="{% if form.email %}{{ form.email }}{% elsif customer %}{{ customer.email }}{% endif %}">
+                        </div>
+
+                      {%- when 'field' -%}
+                        {%- assign field_id = section.id | append: '-' | append: block.id -%}
+
+                        <label for="{{ field_id }}"
+                          class="contact-form__label block [font-size:var(--font-body-size-small-mobile)] large:[font-size:var(--font-body-size-small)] leading-[1em] font-medium mb-[10px]">{{ block.settings.label | escape }}</label>
+                        {%- if block.settings.type == 'textarea' -%}
+                          <textarea id="{{ field_id }}"
+                            class="contact-form__textarea"
+                            name="contact[{{ block.settings.label | handleize }}]"
+                            placeholder="{{ block.settings.placeholder | escape }}"
+                            autocomplete="off"
+                            {% if block.settings.required %}required{% endif %}></textarea>
+                        {%- else -%}
+                          <input type="text"
+                            id="{{ field_id }}"
+                            class="contact-form__input"
+                            name="contact[{{ block.settings.label | handleize }}]"
+                            placeholder="{{ block.settings.placeholder | escape }}"
+                            autocorrect="off"
+                            autocapitalize="off"
+                            autocomplete="off"
+                            {% if block.settings.required %}required{% endif %}>
+                        {%- endif -%}
+
+                      {%- when 'dropdown' -%}
+                        {%- assign field_id = section.id | append: '-' | append: block.id -%}
+                        {%- assign options = block.settings.options | newline_to_br | strip_newlines | split: '<br />' -%}
+
+                        <label for="{{ field_id }}"
+                          class="contact-form__label block [font-size:var(--font-body-size-small-mobile)] large:[font-size:var(--font-body-size-small)] leading-[1em] font-medium mb-[10px]">{{ block.settings.label | escape }}</label>
+                        <div class="contact-form__select relative">
+                          <select id="{{ field_id }}"
+                            name="contact[{{ block.settings.label | handleize }}]"
+                            {% if block.settings.required %}required{% endif %}>
+                            <option value="" disabled selected>{{ block.settings.label | escape }}</option>
+                            {%- for option in options -%}
+                              <option value="{{ option | escape }}">{{ option }}</option>
+                            {%- endfor -%}
+                          </select>
+                          {%- render 'icon__carets', position: 'down' -%}
+                        </div>
+
+                      {%- when 'button' -%}
+                        <button type="submit"
+                          class="contact-form__submit button {{ block.settings.color_theme }} w-full">
+                          <span class="text">{{ block.settings.label | escape }}</span>
+                        </button>
+                    {%- endcase -%}
+                  </div>
+                {%- endfor -%}
+              {%- endif -%}
+            {%- endform -%}
+          </div>
+        {%- endif -%}
+      </div>
+    </div>
+
+    {%- render 'component__gradient-bg-styles' -%}
+  </div>
+  {%- render 'component__section-dividers', is_video_background: true -%}
+</section>
+
+{% schema %}
+{
+  "name": "Contact Form",
+  "disabled_on": {
+    "groups": [
+      "header",
+      "footer",
+      "custom.offcanvas",
+      "custom.modals"
+    ]
+  },
+  "settings": [
+    {
+      "type": "header",
+      "content": "Section Settings"
+    },
+    {
+      "type": "select",
+      "id": "container_width",
+      "options": [
+        {
+          "value": "full",
+          "label": "Full"
+        },
+        {
+          "value": "",
+          "label": "Contain"
+        }
+      ],
+      "label": "Width",
+      "default": ""
+    },
+    {
+      "type": "range",
+      "id": "max_width",
+      "min": 0,
+      "max": 100,
+      "step": 1,
+      "unit": "rem",
+      "label": "Max Content Width",
+      "default": 0
+    },
+    {
+      "type": "select",
+      "id": "grid_gutter",
+      "options": [
+        {
+          "value": "",
+          "label": "No Margin"
+        },
+        {
+          "value": "grid-gutter-mobile",
+          "label": "On Mobile"
+        },
+        {
+          "value": "grid-gutter-desktop",
+          "label": "On Desktop"
+        },
+        {
+          "value": "grid-gutter-mobile grid-gutter-desktop",
+          "label": "On Both"
+        }
+      ],
+      "label": "Section Margin",
+      "default": "grid-gutter-mobile grid-gutter-desktop"
+    },
+    {
+      "type": "header",
+      "content": "Content Settings"
+    },
+    {
+      "type": "text",
+      "id": "title",
+      "label": "Title",
+      "default": "Contact"
+    },
+    {
+      "type": "richtext",
+      "id": "description",
+      "label": "Description",
+      "default": "<p>We respond within one business day. For press or wholesale, include the relevant context in your message.</p>"
+    },
+    {
+      "type": "textarea",
+      "id": "embed_code",
+      "label": "Form Code",
+      "info": "Embed code will hide input blocks"
+    },
+    {
+      "type": "richtext",
+      "id": "success_message",
+      "label": "Success Message",
+      "default": "<p>Thanks for reaching out! We will get back to you shortly.</p>"
+    },
+    {
+      "type": "header",
+      "content": "Color Schemes Settings"
+    },
+    {
+      "type": "color_scheme",
+      "id": "color_scheme",
+      "default": "scheme_1",
+      "label": "Color Scheme",
+      "info": "This will be the color scheme of the header initially."
+    },
+    {
+      "type": "header",
+      "content": "Mobile Section Spacing"
+    },
+    {
+      "type": "number",
+      "id": "top_spacing_mobile",
+      "label": "Top Spacing",
+      "default": 100,
+      "info": "in pixels. This will use 100px as default value if left empty"
+    },
+    {
+      "type": "number",
+      "id": "bottom_spacing_mobile",
+      "label": "Bottom Spacing",
+      "default": 100,
+      "info": "in pixels. This will use 100px as default value if left empty"
+    },
+    {
+      "type": "header",
+      "content": "Desktop Section Spacing"
+    },
+    {
+      "type": "number",
+      "id": "top_spacing_desktop",
+      "label": "Top Spacing",
+      "default": 100,
+      "info": "in pixels. This will use 100px as default value if left empty"
+    },
+    {
+      "type": "number",
+      "id": "bottom_spacing_desktop",
+      "label": "Bottom Spacing",
+      "default": 100,
+      "info": "in pixels. This will use 100px as default value if left empty"
+    },
+    {
+      "type": "header",
+      "content": "Background"
+    },
+    {
+      "type": "color_background",
+      "id": "bg_color",
+      "label": "Background Color/Gradient"
+    },
+    {
+      "type": "image_picker",
+      "id": "bg_image_mobile",
+      "label": "Background Image - Mobile"
+    },
+    {
+      "type": "image_picker",
+      "id": "bg_image",
+      "label": "Background Image - Desktop"
+    },
+    {
+      "type": "image_picker",
+      "id": "bg_texture",
+      "label": "Background Texture Image"
+    },
+    {
+      "type": "header",
+      "content": "Divider Settings"
+    },
+    {
+      "type": "select",
+      "id": "section_divider_top",
+      "label": "Section Divider - Top",
+      "options": [
+        {
+          "value": "",
+          "label": "None"
+        },
+        {
+          "value": "line",
+          "label": "Line"
+        },
+        {
+          "value": "rounded",
+          "label": "Rounded"
+        },
+        {
+          "value": "scale",
+          "label": "Scale"
+        }
+      ],
+      "default": ""
+    },
+    {
+      "type": "select",
+      "id": "section_divider_bottom",
+      "label": "Section Divider - Bottom",
+      "options": [
+        {
+          "value": "",
+          "label": "None"
+        },
+        {
+          "value": "line",
+          "label": "Line"
+        },
+        {
+          "value": "rounded",
+          "label": "Rounded"
+        }
+      ],
+      "default": ""
+    },
+    {
+      "type": "header",
+      "content": "Attribute Settings"
+    },
+    {
+      "type": "text",
+      "id": "custom_class",
+      "label": "Custom class"
+    },
+    {
+      "type": "text",
+      "id": "custom_id",
+      "label": "Custom ID"
+    }
+  ],
+  "blocks": [
+    {
+      "type": "email",
+      "name": "Name & Email",
+      "limit": 1,
+      "settings": [
+        {
+          "type": "checkbox",
+          "id": "separate_name",
+          "label": "Split first and last names",
+          "default": false
+        },
+        {
+          "type": "text",
+          "id": "name_placeholder",
+          "label": "Name Placeholder",
+          "default": "John Doe",
+          "visible_if": "{{ block.settings.separate_name == false }}"
+        },
+        {
+          "type": "text",
+          "id": "first_name_placeholder",
+          "label": "First Name Placeholder",
+          "default": "First Name",
+          "visible_if": "{{ block.settings.separate_name }}"
+        },
+        {
+          "type": "text",
+          "id": "last_name_placeholder",
+          "label": "Last Name Placeholder",
+          "default": "Last Name",
+          "visible_if": "{{ block.settings.separate_name }}"
+        },
+        {
+          "type": "text",
+          "id": "email_placeholder",
+          "label": "Email Placeholder",
+          "default": "name@company.com"
+        }
+      ]
+    },
+    {
+      "type": "field",
+      "name": "Form field",
+      "settings": [
+        {
+          "type": "checkbox",
+          "id": "required",
+          "label": "Required"
+        },
+        {
+          "type": "select",
+          "id": "type",
+          "label": "Type",
+          "options": [
+            {
+              "value": "input",
+              "label": "Single line"
+            },
+            {
+              "value": "textarea",
+              "label": "Multi line"
+            }
+          ],
+          "default": "input"
+        },
+        {
+          "type": "text",
+          "id": "label",
+          "label": "Label"
+        },
+        {
+          "type": "text",
+          "id": "placeholder",
+          "label": "Placeholder"
+        }
+      ]
+    },
+    {
+      "type": "dropdown",
+      "name": "Dropdown",
+      "settings": [
+        {
+          "type": "checkbox",
+          "id": "required",
+          "label": "Required"
+        },
+        {
+          "type": "text",
+          "id": "label",
+          "label": "Label"
+        },
+        {
+          "type": "textarea",
+          "id": "options",
+          "label": "Options",
+          "info": "Separated by new line"
+        }
+      ]
+    },
+    {
+      "type": "button",
+      "name": "Submit",
+      "limit": 1,
+      "settings": [
+        {
+          "type": "text",
+          "id": "label",
+          "label": "Label",
+          "default": "Submit"
+        },
+        {
+          "type": "select",
+          "id": "color_theme",
+          "label": "Color Theme",
+          "options": [
+            {
+              "value": "primary",
+              "label": "Primary"
+            },
+            {
+              "value": "secondary",
+              "label": "Secondary"
+            },
+            {
+              "value": "tertiary",
+              "label": "Tertiary"
+            }
+          ],
+          "default": "primary"
+        }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "Contact Form",
+      "blocks": [
+        {
+          "type": "email",
+          "settings": {
+            "separate_name": true
+          }
+        },
+        {
+          "type": "field",
+          "settings": {
+            "type": "textarea",
+            "label": "Message",
+            "placeholder": "Type your inquiry here"
+          }
+        },
+        {
+          "type": "button"
+        }
+      ]
+    }
+  ]
+}
+{% endschema %}

@@ -1,0 +1,41 @@
+@import "../variables";
+@import "../tools/util/util";
+@import "../tools/mixins";
+
+// Exception: theme.css form/button base rules are unlayered and beat Tailwind utilities.
+.mfr-page__contact-form {
+  .contact-form__form {
+    input,
+    select,
+    textarea {
+      @include border-radius(rem-calc(5));
+    }
+
+    textarea {
+      resize: none;
+      min-height: rem-calc(140);
+    }
+
+    .contact-form__select {
+      svg {
+        position: absolute;
+        width: rem-calc(13);
+        height: auto;
+        top: 50%;
+        right: rem-calc(26);
+        @include transform(translateY(-50%));
+      }
+
+      select:not(:valid) {
+        color: rgba(#000000, 0.50);
+      }
+    }
+
+    .button {
+      font-weight: 700;
+      text-transform: uppercase;
+      min-height: rem-calc(65);
+      @include border-radius(rem-calc(5));
+    }
+  }
+}

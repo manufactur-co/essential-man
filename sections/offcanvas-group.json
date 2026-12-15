@@ -369,7 +369,7 @@
           "type": "product_upsell",
           "settings": {
             "color_scheme_upsell": "scheme-1",
-            "title": "Complete the system",
+            "title": "ADD TEXTURE POWDER",
             "subtitle": "",
             "quantity": 0,
             "products": [
@@ -388,6 +388,9 @@
         "checkout_message": "",
         "general_message": "",
         "button_label": "Checkout",
+        "show_empty_cart_button": true,
+        "empty_cart_product": "texture-powder",
+        "empty_cart_button_label": "Shop Texture Powder",
         "cart_exclusion_strings": "",
         "show_discount_input": false,
         "color_scheme": "scheme-1",

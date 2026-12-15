@@ -1,0 +1,74 @@
+/*
+ * ------------------------------------------------------------
+ * IMPORTANT: The contents of this file are auto-generated.
+ *
+ * This file may be updated by the Shopify admin theme editor
+ * or related systems. Please exercise caution as any changes
+ * made to this file may be overwritten.
+ * ------------------------------------------------------------
+ */
+{
+  "sections": {
+    "main": {
+      "type": "mfr-page__contact-form",
+      "blocks": {
+        "email": {
+          "type": "email",
+          "settings": {
+            "separate_name": true,
+            "name_placeholder": "Name",
+            "first_name_placeholder": "First Name",
+            "last_name_placeholder": "Last Name",
+            "email_placeholder": "Email address"
+          }
+        },
+        "message": {
+          "type": "field",
+          "settings": {
+            "required": false,
+            "type": "textarea",
+            "label": "Message",
+            "placeholder": "Type your inquiry here"
+          }
+        },
+        "submit": {
+          "type": "button",
+          "settings": {
+            "label": "Submit",
+            "color_theme": "primary"
+          }
+        }
+      },
+      "block_order": [
+        "email",
+        "message",
+        "submit"
+      ],
+      "custom_css": [
+        ".section-spacer {margin: 0;}"
+      ],
+      "settings": {
+        "container_width": "",
+        "max_width": 0,
+        "grid_gutter": "grid-gutter-mobile grid-gutter-desktop",
+        "title": "Contact",
+        "description": "<p>We respond within one business day. For press or wholesale, include the relevant context in your message.</p>",
+        "embed_code": "",
+        "success_message": "<h4>Thanks for reaching out!</h4><p>We will get back to you shortly.</p>",
+        "color_scheme": "scheme-1",
+        "top_spacing_mobile": 30,
+        "bottom_spacing_mobile": 80,
+        "top_spacing_desktop": 200,
+        "bottom_spacing_desktop": 100,
+        "bg_color": "",
+        "section_divider_top": "",
+        "section_divider_bottom": "",
+        "custom_class": "",
+        "custom_id": ""
+      }
+    }
+  },
+  "order": [
+    "main"
+  ]
+}

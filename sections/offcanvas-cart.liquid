@@ -91,6 +91,26 @@
         "default": "Checkout"
       },
       {
+        "type": "checkbox",
+        "id": "show_empty_cart_button",
+        "label": "Show Shop Button When Cart Is Empty",
+        "default": false,
+        "info": "Replaces the checkout button while the cart is empty"
+      },
+      {
+        "type": "product",
+        "id": "empty_cart_product",
+        "label": "Empty Cart Button Product",
+        "visible_if": "{{ section.settings.show_empty_cart_button }}"
+      },
+      {
+        "type": "text",
+        "id": "empty_cart_button_label",
+        "label": "Empty Cart Button Label",
+        "default": "Shop Texture Powder",
+        "visible_if": "{{ section.settings.show_empty_cart_button }}"
+      },
+      {
         "type": "header",
         "content": "Cart Exclusions"
       },

@@ -1,6 +1,27 @@
+{%- assign empty_cart_product = section.settings.empty_cart_product -%}
+{%- assign show_empty_cart_button = false -%}
+{%- if section.settings.show_empty_cart_button and empty_cart_product != blank -%}
+	{%- assign show_empty_cart_button = true -%}
+{%- endif -%}
+
+{%- if show_empty_cart_button -%}
+	{%- assign empty_cart_fallback_label = "Shop " | append: empty_cart_product.title -%}
+	{%- assign empty_cart_button_label = section.settings.empty_cart_button_label
+		| default: empty_cart_fallback_label -%}
+
+	<a class="cart-form__shop-link cart-submit flex w-full items-center justify-center overflow-hidden rounded-[5px] border border-[var(--essential-white,#eeece5)] px-[20px] py-[10px] [background:var(--carbon,#1e1b22)]"
+		href="{{ empty_cart_product.url }}"
+		x-show="$store.cart.checkIsCartEmpty()"
+		x-cloak>
+		<div class="cart-form__shop-link-text [font-family:var(--font-heading-h5)] text-[15px] font-[500] leading-[1.4] uppercase text-center [color:var(--essential-white,#eeece5)]">
+			<p>{{ empty_cart_button_label | escape }}</p>
+		</div>
+	</a>
+{%- endif -%}
+
 <button class="cart-form__submit cart-submit flex w-full items-center justify-center gap-2 overflow-hidden rounded-[5px] border border-[var(--essential-white,#eeece5)] px-[20px] py-[10px] disabled:pointer-events-none disabled:opacity-80 [background:var(--carbon,#1e1b22)]"
 	form="cart-form"
-	type="submit" name="checkout" :disabled="$store.cart.checkIsCartEmpty()">
+	type="submit" name="checkout" :disabled="$store.cart.checkIsCartEmpty()"{% if show_empty_cart_button %} x-show="$store.cart.checkIsCartNotEmpty()"{% endif %}>
 	<div class="[font-family:var(--font-heading-h5)] text-[15px] font-[500] leading-[1.4] uppercase text-center [color:var(--essential-white,#eeece5)]">
 		<p class="flex items-center gap-2">
 			<span class="cart-submit__text">{{ section.settings.button_label | default: "Checkout" }}</span>

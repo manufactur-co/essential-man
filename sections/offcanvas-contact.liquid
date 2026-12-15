@@ -124,8 +124,11 @@
 
           {% form 'contact', id: form_id, class: 'simple-form mfr-contact' %}
             {% comment %} Flag used to re-open the offcanvas after the post/redirect reload {% endcomment %}
+            {% comment %} Skipped on page.contact: Shopify's contact state is shared by every contact form, so a submit from the page form would also pop this open {% endcomment %}
             {%- if form.posted_successfully? or form.errors != blank -%}
-              {%- assign contact_form_submitted = true -%}
+              {%- unless template.suffix == 'contact' -%}
+                {%- assign contact_form_submitted = true -%}
+              {%- endunless -%}
             {%- endif -%}
 
             {% comment %} Success message {% endcomment %}
