@@ -4036,13 +4036,13 @@
                 "margin_right_mobile": 0,
                 "margin_y_mobile": true,
                 "margin_top_mobile": 0,
-                "margin_bottom_mobile": 80,
+                "margin_bottom_mobile": 40,
                 "margin_x_desktop": false,
                 "margin_left_desktop": 0,
                 "margin_right_desktop": 0,
                 "margin_y_desktop": true,
                 "margin_top_desktop": 0,
-                "margin_bottom_desktop": 80
+                "margin_bottom_desktop": 40
               },
               "blocks": {
                 "ingr_item_tp2_Tu1vWx": {
