@@ -2229,8 +2229,8 @@
             "item_parabens_Ct3mRx": {
               "type": "_mfr-core__text-list__item",
               "settings": {
-                "title": "Parabens",
-                "caption": "Synthetic preservatives linked to endocrine disruption. Better ways to preserve a formula.",
+                "title": "SYNTHETIC STYLING POLYMERS",
+                "caption": "THE FILM THAT CAN SET A STYLE STIFF AND BUILD UP. OURS HOLDS WITHOUT ONE.",
                 "enable_width_settings": false,
                 "width_mobile": false,
                 "width_mobile_value": 0,
@@ -2280,8 +2280,8 @@
             "item_sulfates_Dq6pSy": {
               "type": "_mfr-core__text-list__item",
               "settings": {
-                "title": "Sulfates",
-                "caption": "Strip natural oils and disrupt moisture balance. The lather is not worth the cost.",
+                "title": "TALC",
+                "caption": "A FILLER WE NEVER NEEDED.",
                 "enable_width_settings": false,
                 "width_mobile": false,
                 "width_mobile_value": 0,
@@ -2331,8 +2331,8 @@
             "item_silicones_Ev7qTz": {
               "type": "_mfr-core__text-list__item",
               "settings": {
-                "title": "Silicones",
-                "caption": "Create a feel at the sink that builds up over weeks and fails by the afternoon.",
+                "title": "PARABENS AND PHTHALATES",
+                "caption": "A DRY, FRAGRANCE FREE POWDER NEVER NEEDED EITHER. SO NEITHER IS IN IT.",
                 "enable_width_settings": false,
                 "width_mobile": false,
                 "width_mobile_value": 0,
@@ -2382,8 +2382,8 @@
             "item_fragrance_Fw8rUa": {
               "type": "_mfr-core__text-list__item",
               "settings": {
-                "title": "Synthetic fragrance",
-                "caption": "An umbrella term that can hide undisclosed chemicals. We use fragrance we disclose in full.",
+                "title": "AEROSOLS",
+                "caption": "NO PROPELLANT. A PUMP PUTS THE POWDER WHERE YOU WANT IT.",
                 "enable_width_settings": false,
                 "width_mobile": false,
                 "width_mobile_value": 0,
@@ -2433,8 +2433,8 @@
             "item_talc_Gx9sVb": {
               "type": "_mfr-core__text-list__item",
               "settings": {
-                "title": "Talc",
-                "caption": "A common filler with no functional benefit. Replaced with ingredients that perform.",
+                "title": "ARTIFICIAL DYES",
+                "caption": "COLOR ADDED FOR THE LOOK OF IT. OURS IS THE COLOR OF ITS INGREDIENTS.",
                 "enable_width_settings": false,
                 "width_mobile": false,
                 "width_mobile_value": 0,
