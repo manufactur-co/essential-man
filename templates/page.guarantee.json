@@ -654,7 +654,10 @@
       "custom_css": [
         "ol {list-style: decimal outside; padding-left: 1.5rem;}",
         "ol li {display: list-item; list-style: inherit;}",
-        "ol li:not(:last-child) {margin-bottom: 0.5rem;}"
+        "ol li:not(:last-child) {margin-bottom: 0.5rem;}",
+        ".section-text {line-height: 1.3; color: #141723;}",
+        ".section-title {color: #141723;}",
+        ".section-title__wrapper {margin-top: 1rem;}"
       ],
       "name": "Text Section",
       "settings": {
