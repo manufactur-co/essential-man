@@ -205,7 +205,7 @@
         "mega_menu_header_color_change": true,
         "mega_menu_header_color_scheme": "scheme-1",
         "logo_mega_menu": "shopify://shop_images/essential-man-logo--black.svg",
-        "appear_on": "index\npage.the-standard\npage.about\nblog\narticle\npolicy\n404\npage.guarantee"
+        "appear_on": "index\npage.the-standard\npage.about\nblog\narticle\npolicy\n404"
       }
     },
     "header_xrxLwD": {
