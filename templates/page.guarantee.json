@@ -651,6 +651,11 @@
           "blocks": {}
         }
       },
+      "custom_css": [
+        "ol {list-style: decimal outside; padding-left: 1.5rem;}",
+        "ol li {display: list-item; list-style: inherit;}",
+        "ol li:not(:last-child) {margin-bottom: 0.5rem;}"
+      ],
       "name": "Text Section",
       "settings": {
         "container_width": "full",
