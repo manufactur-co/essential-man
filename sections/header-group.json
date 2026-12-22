@@ -328,6 +328,7 @@
       "block_order": [
         "header_mega_menu_67Xgtj"
       ],
+      "disabled": true,
       "settings": {
         "layout_mobile": "logo-center",
         "layout_desktop": "logo-left-contained",
