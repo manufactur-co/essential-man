@@ -1,0 +1,36 @@
+/*
+ * ------------------------------------------------------------
+ * IMPORTANT: The contents of this file are auto-generated.
+ *
+ * This file may be updated by the Shopify admin theme editor
+ * or related systems. Please exercise caution as any changes
+ * made to this file may be overwritten.
+ * ------------------------------------------------------------
+ */
+{
+  "sections": {
+    "main": {
+      "type": "mfr-page__main-content",
+      "settings": {
+        "container_width": "",
+        "max_width": 0,
+        "grid_gutter": "",
+        "show_title": true,
+        "title": "",
+        "color_scheme": "scheme-1",
+        "top_spacing_mobile": 180,
+        "bottom_spacing_mobile": 80,
+        "top_spacing_desktop": 200,
+        "bottom_spacing_desktop": 100,
+        "bg_color": "",
+        "section_divider_top": "",
+        "section_divider_bottom": "",
+        "custom_class": "",
+        "custom_id": ""
+      }
+    }
+  },
+  "order": [
+    "main"
+  ]
+}
