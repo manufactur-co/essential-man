@@ -52,7 +52,7 @@
         "max_width": 0,
         "grid_gutter": "grid-gutter-mobile grid-gutter-desktop",
         "title": "Contact",
-        "description": "<p>We respond within one business day. For press or wholesale, include the relevant context in your message.</p>",
+        "description": "<p>We’re here to help. Email us at <a href=\"mailto:support@iamessentialman.com\" target=\"_blank\" title=\"mailto:support@iamessentialman.com\">support@iamessentialman.com</a> and we usually reply within one business day, Monday to Friday.</p><p>Please include your order number if your question is about an order.&nbsp;</p><p><strong>Product reactions.</strong> If you have any reaction to a product, stop using it and email us with your order number and what happened. We read every report.</p><p><strong>Returns</strong> are handled by email first. See our refund and returns policy before sending anything back.<br/></p><p><strong>Mailing address</strong><br/>I Am Essential Man, Inc.<br/>11772 West Sample Road, Suite 103, Office 360<br/>Coral Springs, FL 33065<br/>United States<br/></p><p>This address is for mail only. Please do not send returns here.</p><p></p>",
         "embed_code": "",
         "success_message": "<h4>Thanks for reaching out!</h4><p>We will get back to you shortly.</p>",
         "color_scheme": "scheme-1",
