@@ -4906,7 +4906,7 @@
                       "type": "_section-content__button",
                       "settings": {
                         "button_label": "Contact us and it is handled",
-                        "button_link": "#offCanvasContact",
+                        "button_link": "shopify://pages/guarantee",
                         "color_theme": "tertiary",
                         "btn_max_width_mobile": 0,
                         "btn_unit_mobile": "px",
