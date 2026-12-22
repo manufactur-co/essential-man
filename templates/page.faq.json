@@ -1425,7 +1425,7 @@
                   "type": "_accordion",
                   "settings": {
                     "title": "What if it isn't for me?",
-                    "content": "<p>You have 60 days from delivery. If it doesn't earn its place, contact us and we refund you in full.<br/></p>",
+                    "content": "<p>You have 60 days from delivery. If it doesn't earn its place, <a href=\"/pages/guarantee\" target=\"_blank\" title=\"Our 60-Day Guarantee\">contact</a> us and we refund you in full.<br/></p>",
                     "initially_open": true
                   },
                   "blocks": {}
